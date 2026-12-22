@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Документы для собрания собственников</title>
+<style>:root{--brand:#115e59;--brand2:#0e7490;--acc:#0f766e;--bg:#f3f6f6;--card:#fff;--ink:#0f1f1e;--mute:#526663;--line:#dbe5e3;--field:#f8fbfa;
+--good:#047857;--warn:#92400e;--warnbg:#fff7e6;--bad:#b42318;--badbg:#fef1f0;--soft:#e3f1ef;--shadow:0 1px 2px rgba(15,31,30,.05),0 8px 24px rgba(15,31,30,.06);--r:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--acc:#5eead4;--bg:#0b1413;--card:#13201e;--ink:#e6f0ee;--mute:#9db2ae;--line:#263a37;--field:#0f1a18;--good:#34d399;--warn:#fcd34d;--warnbg:#2a210d;--bad:#fca5a5;--badbg:#321512;--soft:#17302d;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--acc)}h1,h2,h3{line-height:1.2;text-wrap:balance}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:28px 16px 24px}
+.hero>div,.wrap{max-width:1000px;margin:0 auto}
+.hero h1{font-size:clamp(25px,4.6vw,38px);margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:0 0 14px;font-size:17px;max-width:680px}
+.hero .btn{background:#fff;color:#115e59}.hero .btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav>div{max-width:1000px;margin:0 auto;display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+nav button{flex:none;font:inherit;font-weight:600;font-size:15px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:13px 12px;cursor:pointer}
+nav button[aria-current=step]{color:var(--acc);border-color:var(--acc)}
+nav .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-left:6px;vertical-align:middle}
+.wrap{padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.card>h2{font-size:20px;margin:0 0 4px;font-weight:800}.card>.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.card h3{font-size:16px;margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;align-items:end}
+.wide{grid-column:1/-1}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mute);font-weight:600;min-width:0}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-width:0;min-height:46px;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:400}
+textarea{min-height:90px;resize:vertical}
+::placeholder{color:var(--mute);opacity:.75}
+:is(input,select,textarea,button,summary,a):focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;min-height:46px;cursor:pointer;background:var(--soft);color:var(--acc)}
+.btn.pri{background:var(--brand);color:#fff}.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px;background:var(--warnbg);color:var(--warn)}
+.msg.stop{background:var(--badbg);color:var(--bad)}.msg.ok{background:var(--soft);color:var(--good)}
+.msg button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:underline;cursor:pointer}
+.note{font-size:14px;color:var(--mute);margin:8px 0}
+.owners{display:grid;gap:8px}
+.own{display:grid;grid-template-columns:80px minmax(0,2.4fr) 96px 72px minmax(0,1.5fr) 150px 116px 46px;gap:6px;align-items:end}
+.own .fld{font-size:12px}.own:not(:first-child) .fld>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.own input,.own select{padding:8px!important;min-height:42px!important;font-size:15px!important}
+.own .ogrn{grid-column:2/4}.own .fld.ogrn>span{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}
+.own .del{min-height:42px;padding:0;font-size:20px;background:transparent;color:var(--bad);border:1.5px solid var(--line)}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q>label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:600}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:2px 0 0}
+.q small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.q .in{margin:12px 0 4px 32px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--acc)}
+.tag.half,.tag.two3{background:var(--warnbg);color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px}.kpi span{display:block;font-size:14px;color:var(--mute)}.kpi b{font-size:21px}
+.bar{height:14px;border-radius:7px;background:var(--line);position:relative;margin:14px 0 26px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--acc)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar small{position:absolute;top:20px;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.res{border-top:1px solid var(--line);padding:14px 0}.res b.y{color:var(--good)}.res b.n{color:var(--bad)}
+.res p{margin:4px 0}
+details.b{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--field)}
+details.b>summary{cursor:pointer;padding:12px;display:flex;gap:10px;justify-content:space-between;align-items:center;list-style:none}
+details.b>summary span:last-child{color:var(--mute);font-size:14px;text-align:right;flex:none}
+details.b .in{padding:0 12px 12px}
+.vote{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.vote>span{flex:1 1 260px;min-width:0}.vote .o{display:flex;gap:14px;flex-wrap:wrap}.vote .o label{display:flex;gap:6px;cursor:pointer;min-height:32px;align-items:center}.vote .o input{margin:0}
+.cal{display:grid;grid-template-columns:112px 1fr;gap:4px 14px;border-top:1px solid var(--line);padding:10px 0}
+.cal b{font-weight:700}.cal small{color:var(--mute);display:block;font-size:14px}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.docs .btn[aria-pressed=true]{background:var(--brand);color:#fff}
+.paper{background:#fff;color:#000;border:1px solid var(--line);border-radius:6px;padding:clamp(14px,4vw,48px);max-height:75vh;overflow:auto;font:15px/1.35 "Times New Roman",Tinos,serif}
+.paper p,#print p{margin:0 0 6px;overflow-wrap:anywhere}
+.paper .d-title,#print .d-title{font-weight:700;text-align:center;margin:8px 0 14px}.paper .d-h,#print .d-h{font-weight:700;margin-top:12px}
+.paper .d-right,#print .d-right{text-align:right;font-size:.85em}.paper .d-small,#print .d-small{font-size:.8em}
+.paper table,#print table{border-collapse:collapse;width:100%;margin:6px 0 12px;table-layout:fixed}
+.paper :is(td,th),#print :is(td,th){border:1px solid #000;padding:3px 5px;font-size:.86em;overflow-wrap:anywhere;text-align:left}.paper th,#print th{text-align:center}
+.paper .pb{border-top:2px dashed #999;margin:22px 0}
+#print{display:none}
+footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:14px}
+@media (max-width:760px){.own{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:12px}.own:not(:first-child) .fld>span{position:static;clip-path:none;width:auto;height:auto}.own :is(.w2,.ogrn){grid-column:1/-1}.own .del{grid-column:1/-1}
+.card{padding:16px}.q .in{margin-left:0}.row>.btn{flex:1 1 100%}.cal{grid-template-columns:1fr}.paper{font-size:13px}}
+@page{size:A4;margin:18mm 18mm 20mm;@bottom-center{content:counter(page);font:10pt "Times New Roman"}}
+@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block;color:#000;font:12pt/1.3 "Times New Roman",serif}#print .pb{break-after:page}#print tr{break-inside:avoid}#print .d-h,#print .d-title{break-after:avoid}#print thead{display:table-header-group}}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+<h1>Соберите документы для собрания собственников дома</h1>
+<p>Заполните данные дома и отметьте вопросы. Программа подготовит весь комплект, посчитает голоса и напомнит сроки.</p>
+<div class="row"><button class="btn" data-do="sample">Показать на примере</button><button class="btn line" data-do="save">Сохранить черновик</button><button class="btn line" data-do="open">Открыть черновик</button></div>
+</div></header>
+<nav aria-label="Шаги"><div id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<footer id="foot"></footer>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Файл черновика">
+<div id="print"></div>
+<script>/* Нормы и готовые вопросы повестки. Единственное место, где записаны пороги голосов и сроки. */
+(function (root) {
+  "use strict";
+  const CHECKED = "22.12.2026";
+
+  // Пороги: ст. 46 ч. 1 ЖК РФ, ред. от 30.11.2026
+  const THRESHOLDS = {
+    part: {
+      short: "большинство участников",
+      full: "большинство голосов от общего числа голосов участвующих в собрании (ч. 1 ст. 46 ЖК РФ)",
+      hint: "двор, текущий ремонт, плата за содержание, совет дома, порядок собраний",
+    },
+    half: {
+      short: "больше 50% всех голосов дома",
+      full: "более 50% голосов от общего числа голосов собственников в доме (ч. 1 ст. 46 ЖК РФ)",
+      hint: "способ управления, выбор управляющей организации, способ накопления на капремонт, право совета решать о текущем ремонте",
+    },
+    two3: {
+      short: "не меньше 2/3 всех голосов дома",
+      full: "не менее 2/3 голосов от общего числа голосов собственников в доме (ч. 1 ст. 46 ЖК РФ)",
+      hint: "реконструкция, капремонт и его деньги, ограничения на землю, сдача общего имущества, расширенные полномочия председателя",
+    },
+  };
+  // Пункты ч. 2 ст. 44 с повышенным порогом. Всё, чего здесь нет, решает большинство участников.
+  const POINTS = {
+    "1.1": "half", "4": "half", "4.2": "half", "4.7": "half",
+    "1": "two3", "1.1-1": "two3", "1.2": "two3", "1.3": "two3", "2": "two3", "3": "two3", "3.1": "two3", "3.8": "two3", "4.3": "two3",
+  };
+
+  const f = (id, label, ph) => ({ id, label, ph: ph || "" });
+  // {имя} подставляется из полей вопроса или из общих данных о людях и местах собрания
+  const QUESTIONS = [
+    { id: "chair", group: "Порядок собрания", on: true, name: "Председатель собрания", law: "п. 4 Требований № 266/пр",
+      q: "Об избрании председателя общего собрания", a: "Избрать председателем общего собрания: {chair}.", needs: ["chair"] },
+    { id: "secretary", group: "Порядок собрания", on: true, name: "Секретарь собрания", law: "п. 2, 4 Требований № 266/пр",
+      q: "Об избрании секретаря общего собрания", a: "Избрать секретарём общего собрания: {secretary}.", needs: ["secretary"] },
+    { id: "counters", group: "Порядок собрания", on: true, name: "Кто считает голоса", law: "п. 4 Требований № 266/пр",
+      q: "Об избрании лиц, проводящих подсчёт голосов", a: "Избрать лицами, проводящими подсчёт голосов: {counters}.", needs: ["counters"] },
+    { id: "notice", group: "Порядок собрания", name: "Где вешать сообщения о собраниях", law: "ч. 4 ст. 45, ч. 3 ст. 46 ЖК РФ",
+      q: "О месте размещения сообщений об общих собраниях, их решений и итогов голосования",
+      a: "Размещать сообщения о проведении общих собраний, принятые решения и итоги голосования в помещении дома, доступном всем собственникам: {announce}.", needs: ["announce"] },
+    { id: "storage", group: "Порядок собрания", on: true, name: "Где хранить копии протоколов", law: "ч. 4 ст. 46 ЖК РФ",
+      q: "Об определении места хранения копий протоколов общих собраний и решений собственников",
+      a: "Определить место хранения копий протоколов общих собраний и решений собственников: {storage}.", needs: ["storage"] },
+
+    { id: "council", group: "Совет и председатель дома", on: true, name: "Избрать совет дома", law: "ч. 1 ст. 161.1 ЖК РФ",
+      q: "Об избрании совета многоквартирного дома", a: "Избрать совет многоквартирного дома в составе: {council}.", needs: ["council"] },
+    { id: "councilChair", group: "Совет и председатель дома", on: true, name: "Избрать председателя совета", law: "ч. 6 ст. 161.1 ЖК РФ",
+      q: "Об избрании председателя совета многоквартирного дома",
+      a: "Избрать председателем совета многоквартирного дома из числа членов совета: {councilChair}.", needs: ["councilChair"] },
+    { id: "repairPower", group: "Совет и председатель дома", point: "4.2", name: "Право совета решать о текущем ремонте", law: "п. 4.2 ч. 2 ст. 44 ЖК РФ",
+      q: "О наделении совета многоквартирного дома полномочиями на принятие решений о текущем ремонте общего имущества",
+      a: "Наделить совет многоквартирного дома полномочиями на принятие решений о текущем ремонте общего имущества в многоквартирном доме." },
+    { id: "chairPower", group: "Совет и председатель дома", point: "4.3", name: "Расширенные полномочия председателя", law: "п. 4.3 ч. 2 ст. 44 ЖК РФ",
+      q: "О наделении председателя совета многоквартирного дома полномочиями на принятие решений",
+      a: "Наделить председателя совета многоквартирного дома полномочиями на принятие решений по следующим вопросам: {scope}.",
+      fields: [f("scope", "По каким вопросам", "приёмка работ по уборке двора")] },
+    { id: "reward", group: "Совет и председатель дома", name: "Вознаграждение председателю или совету", law: "ч. 8.1 ст. 161.1 ЖК РФ",
+      q: "О выплате вознаграждения {who}",
+      a: "Выплачивать вознаграждение {who}. Размер: {size}. Условия и порядок выплаты: {order}.",
+      fields: [f("who", "Кому", "председателю совета многоквартирного дома"), f("size", "Размер и как считается", "2 рубля с 1 кв. м общей площади помещения в месяц"), f("order", "Условия и порядок выплаты", "ежемесячно через управляющую организацию, отдельной строкой в платёжном документе")] },
+
+    { id: "manageWay", group: "Управление домом", point: "4", name: "Способ управления домом", law: "п. 4 ч. 2 ст. 44 ЖК РФ",
+      q: "О выборе способа управления многоквартирным домом", a: "Выбрать способ управления многоквартирным домом: {way}.",
+      fields: [f("way", "Способ", "управление управляющей организацией")] },
+    { id: "uk", group: "Управление домом", point: "4.7", name: "Выбрать управляющую организацию", law: "п. 4.7 ч. 2 ст. 44 ЖК РФ",
+      q: "О выборе управляющей организации", a: "Выбрать управляющей организацией: {org}, ОГРН {ogrn}.",
+      fields: [f("org", "Название организации", "ООО «Пример»"), f("ogrn", "ОГРН", "13 цифр")] },
+    { id: "ukLeave", group: "Управление домом", name: "Отказаться от прежней управляющей", law: "ч. 8.2 ст. 162 ЖК РФ",
+      q: "Об отказе от исполнения договора управления многоквартирным домом с {org}",
+      a: "Отказаться в одностороннем порядке от исполнения договора управления многоквартирным домом с {org}. Основание: {why}.",
+      fields: [f("org", "С кем договор", "ООО «Прежняя УК»"), f("why", "Основание", "неисполнение условий договора: не проводится уборка подъездов")] },
+    { id: "ukContract", group: "Управление домом", name: "Условия договора управления", law: "ч. 1 ст. 162 ЖК РФ",
+      q: "Об утверждении условий договора управления многоквартирным домом с {org}",
+      a: "Утвердить условия договора управления многоквартирным домом с {org} в предложенной редакции.", fields: [f("org", "С кем договор", "ООО «Пример»")] },
+    { id: "fee", group: "Управление домом", name: "Плата за содержание жилья", law: "ч. 7 ст. 156 ЖК РФ",
+      q: "Об установлении размера платы за содержание жилого помещения",
+      a: "Установить размер платы за содержание жилого помещения {size} руб. с 1 кв. м общей площади помещения в месяц на срок {term}.",
+      fields: [f("size", "Рублей с 1 м² в месяц", "31,50"), f("term", "Срок, не меньше года", "1 год с 01.02.2027")] },
+    { id: "direct", group: "Управление домом", name: "Прямые договоры с поставщиками", law: "п. 4.4 ч. 2 ст. 44 ЖК РФ",
+      q: "О заключении собственниками, действующими от своего имени, договора с {org}",
+      a: "Заключить с {org} договоры, содержащие положения о предоставлении коммунальных услуг ({service}), с {from}, каждым собственником от своего имени.",
+      fields: [f("org", "Поставщик", "АО «Примерводоканал»"), f("service", "Услуга", "холодное водоснабжение"), f("from", "С какой даты", "01.03.2027")] },
+
+    { id: "repair", group: "Ремонт и двор", name: "Текущий ремонт", law: "п. 4.1 ч. 2 ст. 44 ЖК РФ",
+      q: "О проведении текущего ремонта общего имущества: {what}", a: "Провести текущий ремонт общего имущества: {what}. Срок: {term}. Источник денег: {money}.",
+      fields: [f("what", "Что ремонтируем", "покраска стен подъезда № 1"), f("term", "Срок", "до 01.09.2027"), f("money", "Источник денег", "плата за текущий ремонт")] },
+    { id: "yard", group: "Ремонт и двор", name: "Благоустройство двора", law: "п. 2.1 ч. 2 ст. 44 ЖК РФ",
+      q: "О благоустройстве земельного участка дома: {what}", a: "Провести благоустройство земельного участка дома: {what}. Источник денег: {money}.",
+      fields: [f("what", "Что делаем", "установка скамеек и озеленение"), f("money", "Источник денег", "муниципальная программа благоустройства")] },
+    { id: "land", group: "Ремонт и двор", point: "2", name: "Шлагбаум, ограничения на землю", law: "п. 2 ч. 2 ст. 44 ЖК РФ",
+      q: "О пределах использования земельного участка дома: {what}", a: "Ввести ограничение пользования земельным участком дома: {what}. Порядок: {order}.",
+      fields: [f("what", "Что вводим", "установка шлагбаума на въезде во двор"), f("order", "Порядок доступа", "свободный проезд экстренных служб, доступ всем собственникам")] },
+    { id: "capital", group: "Ремонт и двор", point: "1", name: "Капитальный ремонт", law: "п. 1 ч. 2 ст. 44 ЖК РФ",
+      q: "О проведении капитального ремонта общего имущества: {what}",
+      a: "Провести капитальный ремонт общего имущества: {what}. Предельная стоимость: {cost}. Сроки: {term}. Источник денег: {money}. Уполномочить участвовать в приёмке работ: {rep}.",
+      fields: [f("what", "Работы", "ремонт крыши"), f("cost", "Предельная стоимость", "4 200 000 руб."), f("term", "Сроки", "01.05.2027 - 01.10.2027"), f("money", "Источник денег", "фонд капитального ремонта дома"), f("rep", "Кто принимает работы", "Фамилия Имя Отчество")] },
+    { id: "fund", group: "Ремонт и двор", point: "1.1", name: "Копить на капремонт на спецсчёте", law: "п. 1.1 ч. 2 ст. 44, ч. 4 ст. 170 ЖК РФ",
+      q: "О выборе способа формирования фонда капитального ремонта",
+      a: "Формировать фонд капитального ремонта на специальном счёте. Взнос: в размере минимального взноса, установленного в субъекте Российской Федерации. Владелец специального счёта: {owner}. Кредитная организация: {bank}.",
+      fields: [f("owner", "Владелец счёта", "управляющая организация ООО «Пример»"), f("bank", "Банк", "полное название банка")],
+      tip: "Взнос выше минимального - отдельный вопрос, для него нужны 2/3 всех голосов (п. 1.1-1 ч. 2 ст. 44)." },
+    { id: "rent", group: "Ремонт и двор", point: "3", name: "Сдать общее имущество", law: "п. 3 ч. 2 ст. 44 ЖК РФ",
+      q: "О передаче в пользование общего имущества: {what}", a: "Передать в пользование {who} общее имущество: {what}. Плата: {pay}. Деньги направлять на: {use}.",
+      fields: [f("what", "Что сдаём", "часть фасада под вывеску, 3 кв. м"), f("who", "Кому", "ООО «Арендатор»"), f("pay", "Плата", "5 000 руб. в месяц"), f("use", "Куда идут деньги", "текущий ремонт дома")] },
+    { id: "rentRep", group: "Ремонт и двор", point: "3.1", name: "Кто подписывает договоры об общем имуществе", law: "п. 3.1 ч. 2 ст. 44 ЖК РФ",
+      q: "Об определении лица, уполномоченного заключать договоры об использовании общего имущества",
+      a: "Уполномочить от имени собственников заключать договоры об использовании общего имущества: {who}. Условия: {terms}.",
+      fields: [f("who", "Кого", "Фамилия Имя Отчество"), f("terms", "На каких условиях", "плата не ниже 5 000 руб. в месяц")] },
+  ];
+  const OWN = { id: "own", group: "Свой вопрос", name: "Свой вопрос", law: "", q: "{q}", a: "{a}",
+    fields: [f("q", "Вопрос повестки", "О закупке новогодней ёлки во двор"), f("a", "Предлагаемое решение", "Закупить ёлку, источник денег: ...")] };
+
+  const FORMS = { mixed: "очно-заочное голосование", live: "очное голосование", remote: "заочное голосование (опросным путём)" };
+  const BAD_TITLE = /^\s*(о\s+)?(разное|разном|другие вопросы|других вопросах|иные вопросы|иных вопросах|прочее|прочие вопросы)\s*\.?\s*$/i;
+  const SUSPECT = /капитальн|реконструкц|аренд|реклам|шлагбаум|общ(ее|его) имуществ[оа] (в|под)|спецсч|специальн\S* сч|способ управления|управляющ\S* организац|кредит/i;
+  // Свои вопросы с особым кворумом или порядком (п. 4.5, 4.6 ч. 2 ст. 44, ст. 136): программа их не считает
+  const FOREIGN = /перевод\S*.{0,60}нежил|комплексн\S+ развити|создани\S+ (тсж|тсн|товарищ)/i;
+  const SOURCES = [
+    ["Жилищный кодекс РФ, ст. 44-48 и 161.1, ред. от 30.11.2026", "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102090645"],
+    ["Приказ Минстроя России от 30.04.2025 № 266/пр: протокол и передача подлинников", "http://publication.pravo.gov.ru/document/0001202505300048"],
+    ["Приказ Минстроя России от 04.05.2026 № 276/пр: подписи членов совета, с 01.09.2026", "http://publication.pravo.gov.ru/document/0001202605300007"],
+  ];
+
+  const find = (id) => (id === "own" ? OWN : QUESTIONS.find((x) => x.id === id));
+  /** Порог для вопроса повестки: из пункта ст. 44, для своего вопроса - выбор человека. */
+  const thresholdOf = (item) => (item.qid === "own" ? (THRESHOLDS[item.rule] ? item.rule : null) : POINTS[find(item.qid).point] || "part");
+
+  root.OSS = Object.assign(root.OSS || {}, { CHECKED, THRESHOLDS, POINTS, QUESTIONS, OWN, FORMS, BAD_TITLE, SUSPECT, FOREIGN, SOURCES, findQ: find, thresholdOf });
+})(globalThis);
+
+/* Подсчёт голосов в точных дробях, проверка данных и календарь сроков. Без доступа к странице. */
+(function (root) {
+  "use strict";
+  const O = root.OSS;
+
+  // ---------- точные дроби ----------
+  const F = (n, d = 1n) => ({ n, d });
+  const ZERO = F(0n);
+  const add = (a, b) => (a.d === b.d ? F(a.n + b.n, a.d) : reduce(F(a.n * b.d + b.n * a.d, a.d * b.d)));
+  const mul = (a, b) => reduce(F(a.n * b.n, a.d * b.d));
+  const cmp = (a, b) => { const x = a.n * b.d, y = b.n * a.d; return x < y ? -1 : x > y ? 1 : 0; };
+  const sub = (a, b) => add(a, F(-b.n, b.d));
+  function reduce(a) {
+    let x = a.n < 0n ? -a.n : a.n, y = a.d;
+    while (y) [x, y] = [y, x % y];
+    return x > 1n ? F(a.n / x, a.d / x) : a;
+  }
+  /** «54,3», «1 234.50» -> дробь; не число или меньше нуля -> null. */
+  function num(s) {
+    const t = String(s ?? "").replace(/[\s\u00a0\u202f]/g, "").replace(",", ".");
+    if (!/^\d{1,9}(\.\d{1,6})?$/.test(t)) return null;
+    const [i, fr = ""] = t.split(".");
+    return reduce(F(BigInt(i + fr), 10n ** BigInt(fr.length)));
+  }
+  /** Доля: «1/3», «0,5», «50%», «1», пусто = 1. Вне (0; 1] -> null. */
+  function share(s) {
+    const t = String(s ?? "").replace(/[\s\u00a0]/g, "");
+    if (!t) return F(1n);
+    let r;
+    const m = /^(\d{1,9})\/(\d{1,9})$/.exec(t);
+    if (m) r = m[2] === "0" || !BigInt(m[2]) ? null : reduce(F(BigInt(m[1]), BigInt(m[2])));
+    else if (t.endsWith("%")) { r = num(t.slice(0, -1)); r = r && mul(r, F(1n, 100n)); }
+    else r = num(t);
+    return r && r.n > 0n && cmp(r, F(1n)) <= 0 ? r : null;
+  }
+  /** Число для показа: до 2 знаков, с округлением по правилам; floor = отбросить лишнее. */
+  function fmt(a, digits = 2, floor = false) {
+    const k = 10n ** BigInt(digits), neg = a.n < 0n, n = neg ? -a.n : a.n;
+    const v = floor ? (n * k) / a.d : (2n * n * k + a.d) / (2n * a.d);
+    const i = (v / k).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return (neg && v ? "-" : "") + i + (digits ? "," + (v % k).toString().padStart(digits, "0") : "");
+  }
+  /** Процент всегда отбрасывает хвост: 66,666...% не должно выглядеть как 66,67%. */
+  const pct = (a, b) => (b.n ? fmt(F(a.n * b.d * 100n, a.d * b.n), 2, true) + "%" : "0,00%");
+
+  // ---------- даты (без часовых поясов) ----------
+  const toDay = (iso) => {
+    const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || "");
+    if (!m) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3]), d = new Date(t);
+    return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? t / 864e5 : null;
+  };
+  const toIso = (day) => new Date(day * 864e5).toISOString().slice(0, 10);
+  const addDays = (iso, n) => (toDay(iso) === null ? "" : toIso(toDay(iso) + n));
+  function addMonths(iso, n) {
+    if (toDay(iso) === null) return "";
+    const [y, m, d] = iso.split("-").map(Number);
+    const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate();
+    return toIso(Date.UTC(y, m - 1 + n, Math.min(d, last)) / 864e5);
+  }
+  const ruDate = (iso) => (toDay(iso) === null ? "" : iso.split("-").reverse().join("."));
+  const weekend = (iso) => [0, 6].includes(new Date(toDay(iso) * 864e5).getUTCDay());
+
+  // ---------- собственники ----------
+  /** «5», «кв. 5», «квартира № 5» - одно помещение; «пом. 5» - другое (нежилое), его ключ «п5». */
+  const roomKey = (r) => String(r || "").toLowerCase().replace(/[\s.№]+/g, "").replace(/^(квартира|кв)/, "").replace(/^(нежилоепомещение|нежилое|помещение|пом)(?=\S)/, "п");
+  const nameKey = (n) => String(n || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  const people = (o) => (o.kind === "org" ? [nameKey(o.name)] : String(o.name || "").split(",").map(nameKey).filter(Boolean));
+  const list = (s) => String(s || "").split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  const countPeople = (owners) => new Set(owners.flatMap(people)).size;
+  const votesOf = (o) => { const a = num(o.area), s = share(o.share); return a && s ? mul(a, s) : null; };
+
+  // Просмотр вперёд вместо \b: в JS граница слова не понимает кириллицу, и «Городецкий» стал бы городом
+  const ORG = /^(ооо|оао|ао|пао|зао|тсж|тсн|жск|гуп|муп|город|администрация|департамент|комитет|министерство|муниципальн\S+)(?=[\s«"]|$)|[«"]/i;
+  /** Кавычки Excel снимаются, только если охватывают всю ячейку. */
+  const cell = (x) => { const t = x.trim(); return /^".*"$/.test(t) && !/^"[^"]*"[^"]+"[^"]*"$/.test(t) ? t.slice(1, -1).replace(/""/g, '"').trim() : t; };
+  /** 5.3.2019, 05.03.19, 2019-03-05 -> 2019-03-05; пусто -> ""; непонятно -> null */
+  function anyDate(s) {
+    if (!s) return "";
+    const a = /^(\d{1,2})[./](\d{1,2})[./](\d{4}|\d\d)$/.exec(s), iso = a ? `${a[3].length === 2 ? "20" + a[3] : a[3]}-${a[2].padStart(2, "0")}-${a[1].padStart(2, "0")}` : s;
+    return toDay(iso) === null ? null : iso;
+  }
+  /** Строки из Excel: помещение, собственник, площадь, доля, номер регистрации, дата регистрации. */
+  function parseOwners(text) {
+    const rows = [], bad = [], dates = [];
+    String(text || "").split(/\r?\n/).forEach((line, i) => {
+      if (!line.trim()) return;
+      const c = line.split(line.includes("\t") ? "\t" : ";").map(cell);
+      if (rows.length === 0 && bad.length === 0 && c.length > 2 && num(c[2]) === null && /площ/i.test(c[2])) return; // шапка
+      if (c.length < 3 || !c[0] || !c[1] || !num(c[2]) || !share(c[3])) { bad.push(i + 1); return; }
+      const day = anyDate(c[5]);
+      if (day === null) dates.push(c[0]);
+      rows.push({ room: c[0], name: c[1], area: c[2], share: c[3] || "1", reg: c[4] || "", regDate: day || "", kind: ORG.test(c[1]) ? "org" : "person" });
+    });
+    return { rows, bad, dates };
+  }
+
+  // ---------- вопросы повестки ----------
+  const BLANK = "____________________";
+  function fill(tpl, item, st) {
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => {
+      const own = (O.findQ(item.qid).fields || []).some((x) => x.id === k); // своё пустое поле не подменять общими данными
+      return String((own ? (item.p || {})[k] : { ...st.people, ...st.m }[k]) ?? "").trim() || BLANK;
+    });
+  }
+  function agenda(st) {
+    return st.agenda.map((item, i) => {
+      const d = O.findQ(item.qid);
+      const rule = O.thresholdOf(item);
+      return { uid: item.uid, qid: item.qid, no: i + 1, rule, law: d.law, name: d.name,
+        q: fill(d.q, item, st).trim(), a: (item.text || "").trim() || fill(d.a, item, st).trim() };
+    });
+  }
+
+  /** Каких отметок не хватает во внесённом бюллетене. Явное «не считать» - тоже отметка. */
+  const missing = (st, o) => { const v = (st.ballots[o.id] || {}).v || {}; return st.agenda.filter((q) => !["yes", "no", "abs", "bad"].includes(v[q.uid])).length; };
+  const endOf = (m) => (m.form === "live" ? m.startDate : m.endDate);
+
+  // ---------- подсчёт ----------
+  /** Итоги. blocked не пуст - считать нельзя. open не пуст - кворум виден, но решения и протокол ещё рано выдавать. */
+  function tally(st) {
+    const blocked = checkOwners(st).filter((x) => x.lvl === "stop").map((x) => x.msg);
+    if (!st.owners.length) blocked.push("Нет ни одного собственника");
+    if (blocked.length) return { blocked };
+    const total = num(st.house.area), end = toDay(endOf(st.m));
+    const came = [], late = [];
+    for (const o of st.owners) {
+      const b = st.ballots[o.id];
+      if (!b || !b.got) continue;
+      const day = toDay(b.date);
+      (day !== null && end !== null && day > end ? late : came).push(o);
+    }
+    const open = [];
+    if (end === null) open.push("Укажите дату собрания и последний день приёма бюллетеней");
+    if (!st.agenda.length) open.push("В повестке нет вопросов");
+    for (const q of agenda(st)) if (!q.rule) open.push(`Вопрос ${q.no}: выберите, сколько голосов нужно`);
+    for (const o of came) if (missing(st, o)) open.push(`Помещение ${o.room}, ${o.name}: голоса отмечены не по всем вопросам`);
+    const sum = (arr) => arr.reduce((s, o) => add(s, votesOf(o)), ZERO);
+    const part = sum(came);
+    const quorum = cmp(mul(part, F(2n)), total) > 0;
+    const items = agenda(st).map((q) => {
+      const v = { yes: ZERO, no: ZERO, abs: ZERO, bad: ZERO };
+      for (const o of came) {
+        const x = (st.ballots[o.id].v || {})[q.uid];
+        const k = ["yes", "no", "abs"].includes(x) ? x : "bad";
+        v[k] = add(v[k], votesOf(o));
+      }
+      const pass = q.rule === "part" ? cmp(mul(v.yes, F(2n)), part) > 0
+        : q.rule === "half" ? cmp(mul(v.yes, F(2n)), total) > 0
+        : q.rule === "two3" ? cmp(mul(v.yes, F(3n)), mul(total, F(2n))) >= 0 : false;
+      const base = q.rule === "part" ? part : total;
+      const need = q.rule === "two3" ? mul(total, F(2n, 3n)) : mul(base, F(1n, 2n));
+      return { ...q, v, base, need, pass, accepted: quorum && pass };
+    });
+    return { blocked: [], open, ready: !open.length && came.length > 0, total, listed: sum(st.owners), part, quorum, half: mul(total, F(1n, 2n)), came, late, items,
+      owners: countPeople(st.owners), cameCount: countPeople(came) };
+  }
+
+  // ---------- проверки ----------
+  function checkOwners(st) {
+    const out = [], stop = (msg) => out.push({ lvl: "stop", step: 2, msg }), warn = (msg) => out.push({ lvl: "warn", step: 2, msg });
+    const total = num(st.house.area);
+    if (!total || !total.n) out.push({ lvl: "stop", step: 1, msg: "Укажите общую площадь жилых и нежилых помещений дома" });
+    const rooms = new Map(), seen = new Map();
+    let sum = ZERO;
+    st.owners.forEach((o, i) => {
+      const who = `Строка ${i + 1}${o.room ? `, помещение ${o.room}` : ""}`, a = num(o.area), s = share(o.share);
+      if (!o.room || !String(o.name || "").trim()) stop(`${who}: нужны номер помещения и собственник`);
+      if (!a || !a.n) return stop(`${who}: площадь должна быть числом больше нуля`);
+      if (!s) return stop(`${who}: доля пишется как 1, 1/2 или 0,5 и не бывает больше 1`);
+      sum = add(sum, mul(a, s));
+      const k = roomKey(o.room), r = rooms.get(k) || { name: o.room, area: a, s: ZERO, differs: false };
+      r.s = add(r.s, s);
+      if (cmp(r.area, a) !== 0) r.differs = true;
+      rooms.set(k, r);
+      for (const p of people(o)) seen.set(p, (seen.get(p) || new Set()).add(k));
+    });
+    for (const r of rooms.values()) {
+      if (r.differs) stop(`Помещение ${r.name}: у совладельцев указана разная площадь. Впишите всем полную площадь помещения`);
+      const c = cmp(r.s, F(1n));
+      if (c > 0) stop(`Помещение ${r.name}: сумма долей больше 1`);
+      if (c < 0) warn(`Помещение ${r.name}: сумма долей меньше 1, кто-то из совладельцев не внесён`);
+    }
+    if (total && cmp(sum, total) > 0) stop(`Площадь по списку (${fmt(sum)} м²) больше площади дома (${fmt(total)} м²)`);
+    if (total && st.owners.length && cmp(sum, total) < 0) warn(`В списке не хватает ${fmt(sub(total, sum))} м². Кворум всё равно считается от всей площади дома`);
+    for (const k of rooms.keys()) if (k[0] === "п" && rooms.has(k.slice(1))) warn(`Есть и помещение ${rooms.get(k).name}, и квартира ${rooms.get(k.slice(1)).name}. Проверьте, что это разные помещения`);
+    const twins = [...seen].filter(([, k]) => k.size > 1).length;
+    if (twins) warn(`Собственников сразу с несколькими помещениями: ${twins}. В протоколе каждый считается один раз; если это тёзки, поправьте число в Word`);
+    return out;
+  }
+
+  function check(st) {
+    const out = checkOwners(st), m = st.m, p = st.people;
+    const stop = (step, msg) => out.push({ lvl: "stop", step, msg }), warn = (step, msg) => out.push({ lvl: "warn", step, msg });
+    const need = (v, label) => { if (!String(v || "").trim()) stop(1, `Заполните: ${label}`); };
+    need(st.house.address, "адрес дома");
+    need(st.init.name, "кто проводит собрание");
+    const s = toDay(m.startDate), e = toDay(endOf(m)), n = toDay(m.noticeDate), c = toDay(m.countDate);
+    if (s === null) stop(1, "Укажите дату собрания");
+    need(m.startTime, "время начала");
+    need(m.endTime, "время окончания голосования");
+    if (s !== null && e !== null && (e < s || (e === s && m.endTime && m.startTime && m.endTime <= m.startTime))) stop(1, "Окончание голосования раньше начала");
+    if (m.form !== "live") {
+      if (e === null) stop(1, "Укажите дату окончания приёма бюллетеней");
+      need(m.collect, "куда сдавать бюллетени");
+    }
+    if (m.form !== "remote") need(m.place, "место очного собрания");
+    need(m.materials, "где посмотреть материалы собрания");
+    if (m.form === "remote" && toDay(m.failedDate) === null)
+      stop(1, "Заочное голосование на бумаге проводят после очного собрания без кворума с той же повесткой (ч. 1 ст. 47 ЖК РФ). Укажите его дату или выберите очно-заочную форму");
+    if (m.form === "remote" && toDay(m.failedDate) !== null && s !== null && toDay(m.failedDate) >= s) stop(1, "Очное собрание без кворума должно быть раньше заочного голосования");
+    if (s !== null && n !== null) {
+      if (s - n < 10) stop(1, `Сообщить о собрании надо не позднее чем за 10 дней (ч. 4 ст. 45 ЖК РФ). Перенесите собрание на ${ruDate(toIso(n + 11))} или позже`);
+      else if (s - n === 10) warn(1, "Между уведомлением и собранием ровно 10 дней. Безопаснее оставить 10 полных дней: сообщить на день раньше");
+    }
+    if (n === null) stop(1, "Укажите дату, когда сообщите о собрании");
+    if (m.kind === "year" && s !== null && ![4, 5, 6].includes(+m.startDate.slice(5, 7))) warn(1, "Годовое собрание проводят во втором квартале, если собственники раньше не решили иначе (ч. 1 ст. 45 ЖК РФ)");
+    if (c !== null && e !== null) {
+      if (c < e) stop(6, "Дата протокола раньше окончания голосования");
+      if (c > e + 10) stop(6, "Протокол оформляют не позднее 10 дней после собрания (п. 1 Требований № 266/пр)");
+    }
+
+    if (!st.agenda.length) stop(3, "Выберите хотя бы один вопрос");
+    for (const q of agenda(st)) {
+      const tag = `Вопрос ${q.no} «${q.name}»`;
+      if ((q.q + q.a).includes(BLANK)) stop(3, `${tag}: заполните все поля`);
+      if (O.BAD_TITLE.test(q.q)) stop(3, `${tag}: формулировки «Разное» и «Другие вопросы» запрещены (п. 14 Требований № 266/пр)`);
+      if (!q.rule) stop(3, `${tag}: выберите, сколько голосов нужно`);
+      if (q.qid === "own" && O.FOREIGN.test(q.q + " " + q.a)) stop(3, `${tag}: для перевода в нежилое помещение, комплексного развития и создания ТСЖ действуют особые правила, эта программа их не считает`);
+      if (m.manage === "tsj" && ["council", "councilChair"].includes(q.qid)) warn(3, `${tag}: совет дома избирают там, где нет ТСЖ или кооператива (ч. 1 ст. 161.1 ЖК РФ)`);
+      if (m.manage === "tsj" && q.qid === "fee") warn(3, `${tag}: в доме с ТСЖ или кооперативом плату определяет не это собрание (ч. 7 ст. 156 ЖК РФ)`);
+      if (q.qid === "fee" && +(/(\d+)\s*мес/i.exec(q.a) || [0, 12])[1] < 12) stop(3, `${tag}: плату устанавливают не меньше чем на год (ч. 7 ст. 156 ЖК РФ)`);
+      if (q.qid === "own" && q.rule === "part" && O.SUSPECT.test(q.q + " " + q.a)) warn(3, `${tag}: похоже на вопрос, где нужно больше голосов. Проверьте порог по ч. 1 ст. 46 ЖК РФ`);
+    }
+    const has = (id) => st.agenda.some((x) => x.qid === id);
+    const known = new Set(st.owners.flatMap(people));
+    const council = list(p.council).map(nameKey);
+    if (has("councilChair") && has("council") && p.councilChair && !council.includes(nameKey(p.councilChair))) stop(3, "Председатель совета должен входить в состав совета (ч. 6 ст. 161.1 ЖК РФ)");
+    if (has("council") && st.owners.length) {
+      const alien = list(p.council).filter((x) => !known.has(nameKey(x)));
+      if (alien.length) warn(3, `В совет избирают собственников помещений дома. Нет в списке: ${alien.join(", ")}`);
+    }
+    for (const [k, label] of [["chair", "председателя собрания"], ["secretary", "секретаря собрания"], ["counters", "кто считает голоса"]])
+      if (!has(k) && !String(p[k] || "").trim()) stop(3, `Укажите ${label}: он подписывает протокол`);
+    let last = 0;
+    for (const o of st.owners) {
+      if ((st.ballots[o.id] || {}).got && missing(st, o)) stop(5, `Помещение ${o.room}, ${o.name}: голоса отмечены не по всем вопросам. Если отметки в бюллетене нет, выберите «не считать»`);
+      const b = st.ballots[o.id], d = b && b.got ? toDay(b.date) : null;
+      if (d !== null && s !== null && d < s) warn(5, `Помещение ${o.room}: бюллетень получен раньше начала голосования`);
+      if (d !== null && e !== null && d > e) warn(5, `Помещение ${o.room}: бюллетень получен после окончания приёма и не учтён (ч. 2 ст. 47 ЖК РФ)`);
+      if (d !== null && d === e && m.form !== "live") last++;
+    }
+    if (last) warn(5, `Бюллетеней, полученных в последний день: ${last}. Они учтены, но в ч. 2 ст. 47 ЖК РФ сказано «до даты окончания», поэтому их могут оспорить`);
+    return out;
+  }
+
+  // ---------- календарь ----------
+  function calendar(st) {
+    const m = st.m, out = [], end = endOf(m);
+    const put = (date, title, law, note) => { if (date) out.push({ date, title, law, note: note || "", weekend: weekend(date) }); };
+    const direct = m.manage === "direct", to = direct ? "в орган жилищного надзора" : "в управляющую организацию или правление ТСЖ, ЖСК";
+    if (m.noticeDate && toDay(m.noticeDate) !== null)
+      put(addDays(m.noticeDate, -7), direct ? "Собрать список собственников" : "Запросить реестр собственников", direct ? "" : "ч. 3.1 ст. 45 ЖК РФ", direct ? "Управляющей организации нет, соберите данные по документам соседей" : "Письменно у управляющей организации или ТСЖ. Его выдают за 5 дней, согласие жителей не нужно");
+    if (toDay(m.startDate) !== null) put(addDays(m.startDate, -11), "Последний безопасный день для сообщения", "ч. 4 ст. 45 ЖК РФ", "Разместить в ГИС ЖКХ и сообщить жителям выбранным способом. До собрания останется 10 полных дней");
+    put(toDay(m.startDate) !== null ? m.startDate : "", m.form === "remote" ? "Начало приёма бюллетеней" : "Очное собрание", "ч. 5 ст. 45 ЖК РФ", m.startTime ? `Начало в ${m.startTime}` : "");
+    if (m.form !== "live" && toDay(end) !== null) put(end, "Окончание приёма бюллетеней", "ч. 2 ст. 47 ЖК РФ", `${m.endTime ? `До ${m.endTime}. ` : ""}Полученные позже не считаются. Надёжнее собрать все накануне`);
+    if (toDay(end) !== null) {
+      const d = addDays(end, 10);
+      put(d, "Подписать протокол", "п. 1 Требований № 266/пр", "Не позднее 10 календарных дней");
+      put(d, "Разместить протокол и решения в ГИС ЖКХ", "ч. 1 ст. 46 ЖК РФ");
+      put(d, "Сообщить итоги жителям", "ч. 3 ст. 46 ЖК РФ", m.announce ? `Место: ${m.announce}` : "");
+      put(d, `Передать подлинники ${to}`, "ч. 1 ст. 46 ЖК РФ, п. 3-4 Порядка № 266/пр", "По акту приёма-передачи");
+      if (st.agenda.some((x) => x.qid === "direct")) put(d, "Отправить копии поставщику услуг", "ч. 1 ст. 46 ЖК РФ", "Копии решений и протокола, если выбраны прямые договоры");
+      if (!direct) put(addDays(end, 15), "Подлинники должны уйти в жилищный надзор", "ч. 1.1 ст. 46 ЖК РФ", "Отправляет управляющая организация, за 5 дней после получения. Дата при передаче в последний день");
+      put(addMonths(end, 6), "Ориентир: срок обжалования", "ч. 6 ст. 46 ЖК РФ", "6 месяцев со дня, когда собственник узнал или должен был узнать о решении");
+    }
+    return out.map((x, i) => ({ ...x, i })).sort((a, b) => (a.date === b.date ? a.i - b.i : a.date < b.date ? -1 : 1));
+  }
+
+  Object.assign(O, { num, share, fmt, pct, add, sub, mul, cmp, toDay, addDays, addMonths, ruDate, roomKey, nameKey, people, countPeople, list, votesOf, missing,
+    parseOwners, agenda, tally, check, calendar, endOf, BLANK });
+})(globalThis);
+
+/* Тексты документов. Каждый документ - список блоков, из которого строятся и предпросмотр, и Word.
+   Блоки: {k:"p"|"h"|"title"|"right"|"small", t}, {k:"table", w:[%], head:[], rows:[[]]}, {k:"pb"} - новая страница. */
+(function (root) {
+  "use strict";
+  const O = root.OSS;
+  const p = (t) => ({ k: "p", t }), h = (t) => ({ k: "h", t }), title = (t) => ({ k: "title", t });
+  const right = (t) => ({ k: "right", t }), small = (t) => ({ k: "small", t }), pb = { k: "pb" };
+  const table = (w, head, rows) => ({ k: "table", w, head, rows });
+  const L = O.BLANK, S = "__________";
+  const or = (v, blank) => String(v || "").trim() || blank || L;
+  const date = (iso) => O.ruDate(iso) || "«___» ____________ 20___ г.";
+  const APPENDIX = (st, id) => right(`Приложение № ${appendices(st).findIndex((x) => x.id === id) + 1} к протоколу общего собрания`);
+  const HAND = "(вписать от руки)";
+
+  const voteText = (o) => O.fmt(O.votesOf(o));
+  const kindName = (m) => (m.kind === "year" ? "годовое" : "внеочередное");
+  const initials = (full) => {
+    const [a, ...r] = String(full || "").trim().split(/\s+/);
+    return a ? `${a} ${r.map((x) => x[0] + ".").join("")}`.trim() : L;
+  };
+  /** П. 16 Требований: имя и первая буква фамилии. */
+  const masked = (o) => (o.kind === "org" ? o.name : O.list(o.name).map((x) => { const w = x.split(/\s+/); return w[1] ? `${w[1]} ${w[0][0]}.` : w[0]; }).join(", "));
+  const regText = (o) => (o.reg ? `№ ${o.reg}${o.regDate ? ` от ${O.ruDate(o.regDate)}` : ""}` : "");
+  const when = (m) => {
+    if (m.form === "live") return `${date(m.startDate)} с ${or(m.startTime, S)} до ${or(m.endTime, S)}`;
+    return `с ${or(m.startTime, S)} ${date(m.startDate)} до ${or(m.endTime, S)} ${date(m.endDate)}`;
+  };
+  function initiator(st, full) {
+    const i = st.init, out = [];
+    if (i.kind === "org") out.push(`${or(i.name)}, ОГРН ${or(i.ogrn, S)}, адрес: ${or(i.addr)}`, `Телефон: ${or(i.phone, S)}, эл. почта: ${or(i.mail, S)}`);
+    else out.push(`${or(i.name)}${i.room ? `, собственник помещения № ${i.room}` : ""}`, ...(i.phone || full ? [`Телефон: ${or(i.phone, S)}`] : []));
+    if (full && i.kind === "org") out.push(`Почтовый адрес: ${or(i.post)}`, `Официальный сайт (при наличии): ${or(i.site, S)}`, `Должность и реквизиты документа о назначении (избрании) на должность: ${or(i.boss)}`);
+    if (full && i.kind !== "org") out.push(`Документ, удостоверяющий личность: ${L}${L} ${HAND}`, `Адрес регистрации: ${L}${L} ${HAND}`, `Эл. почта (при наличии): ${S}`);
+    return out;
+  }
+
+  // ---------- до собрания ----------
+  function notice(st) {
+    const m = st.m, b = [title(`СООБЩЕНИЕ\nо проведении общего собрания собственников помещений в многоквартирном доме`), p(`Адрес дома: ${or(st.house.address)}`), p("Уважаемые собственники!")];
+    b.push(p(`Сообщаем о проведении общего собрания собственников помещений в доме (${kindName(m)}).`));
+    b.push(h("1. Кто проводит собрание"), ...initiator(st).map(p));
+    b.push(h("2. Форма собрания"), p(O.FORMS[m.form][0].toUpperCase() + O.FORMS[m.form].slice(1) + "."));
+    if (m.form === "remote") b.push(p(`Ранее, ${date(m.failedDate)}, очное собрание с такой же повесткой не имело кворума (ч. 1 ст. 47 ЖК РФ).`));
+    b.push(h("3. Дата, место и время"));
+    if (m.form !== "remote") b.push(p(`Очное обсуждение: ${date(m.startDate)} в ${or(m.startTime, S)}, место: ${or(m.place)}.`));
+    b.push(p(`Голосование: ${when(m)}.`));
+    if (m.form !== "live") b.push(p(`Заполненные решения (бюллетени) передавайте по адресу: ${or(m.collect)}. Решения, полученные после окончания приёма, не учитываются.`));
+    b.push(h("4. Повестка дня"), ...O.agenda(st).map((q) => p(`${q.no}. ${q.q}.`.replace("..", "."))));
+    b.push(h("5. Где ознакомиться с материалами"), p(or(m.materials)));
+    b.push(p("Голосовать можно лично или через представителя по доверенности. Возьмите с собой документ о праве собственности или его реквизиты."));
+    b.push(p(`Дата сообщения: ${date(m.noticeDate)}`), p(`Инициатор собрания: ${S}${S} / ${st.init.kind === "org" ? L : initials(st.init.name)} /`));
+    return b;
+  }
+
+  function ballot(st, o) {
+    const m = st.m, org = o && o.kind === "org", b = [];
+    b.push(title("РЕШЕНИЕ (БЮЛЛЕТЕНЬ)\nсобственника помещения по вопросам повестки дня общего собрания"));
+    b.push(p(`Дом: ${or(st.house.address)}. Собрание ${kindName(m)}, форма: ${O.FORMS[m.form]}. Голосование: ${when(m)}.`));
+    if (m.form !== "live") b.push(p(`Сдать до ${or(m.endTime, S)} ${date(m.endDate)} по адресу: ${or(m.collect)}`));
+    const rows = [[org ? "Организация" : "Собственник", or(o && o.name)]];
+    rows.push(org ? ["ОГРН", or(o.ogrn, HAND)] : ["СНИЛС", HAND]);
+    rows.push(["Помещение №", or(o && o.room, HAND)], ["Общая площадь помещения", o ? `${O.fmt(O.num(o.area))} м²` : HAND], ["Доля в праве собственности", o ? or(o.share, "1") : HAND],
+      ["Число голосов (1 м² = 1 голос)", o ? voteText(o) : HAND], ["Номер и дата регистрации права собственности", (o && regText(o)) || HAND],
+      ["Представитель и реквизиты доверенности", "(если голосует представитель)"]);
+    b.push(table([42, 58], null, rows));
+    b.push(small("По каждому вопросу поставьте знак только в одной клетке. Если отмечено несколько вариантов или ни одного, голос по этому вопросу не считается (ч. 6 ст. 48 ЖК РФ)."));
+    b.push(table([6, 50, 11, 14, 19], ["№", "Вопрос и предложенное решение", "За", "Против", "Воздержался"], O.agenda(st).map((q) => [String(q.no), `${q.q}\nПредложено: ${q.a}`, "", "", ""])));
+    b.push(p(`Дата заполнения: ${date("")}`), p(`Подпись собственника (представителя): ${S}${S} / ${L} /`));
+    return b;
+  }
+  const ballots = (st) => st.owners.flatMap((o, i) => (i ? [pb, ...ballot(st, o)] : ballot(st, o)));
+
+  const ownersList = (st) => [APPENDIX(st, "owners"), title("РЕЕСТР\nсобственников помещений в многоквартирном доме"), p(`Адрес дома: ${or(st.house.address)}`),
+    p(`Общая площадь жилых и нежилых помещений собственников: ${O.fmt(O.num(st.house.area))} м². 1 м² = 1 голос.`),
+    table([6, 9, 29, 12, 8, 11, 25], ["№", "Помещ.", "Собственник", "Площадь, м²", "Доля", "Голосов", "Регистрация права"],
+      st.owners.map((o, i) => [String(i + 1), o.room, o.name + (o.kind === "org" && o.ogrn ? `, ОГРН ${o.ogrn}` : ""), O.fmt(O.num(o.area)), o.share || "1", voteText(o), regText(o)])),
+    small("Содержит персональные данные. Не размещать на досках объявлений и в чатах.")];
+
+  const delivery = (st) => [APPENDIX(st, "told"), title("РЕЕСТР ВРУЧЕНИЯ\nсообщений о проведении общего собрания собственников"), p(`Адрес дома: ${or(st.house.address)}`),
+    p(`Собрание: ${when(st.m)}. Сообщение вручить не позднее ${O.ruDate(O.addDays(st.m.startDate, -11)) || S}.`),
+    table([6, 12, 38, 18, 26], ["№", "Помещ.", "Собственник", "Дата вручения", "Подпись"], st.owners.map((o, i) => [String(i + 1), o.room, o.name, "", ""])),
+    p(`Сообщения вручил(а): ${S}${S} / ${initials(st.init.kind === "org" ? "" : st.init.name)} /`)];
+
+  const posting = (st) => [APPENDIX(st, "told"), title("АКТ\nо размещении сообщения о проведении общего собрания"), p(`Адрес дома: ${or(st.house.address)}`),
+    p(`Мы, нижеподписавшиеся, подтверждаем: ${date(st.m.noticeDate)} сообщение о проведении общего собрания собственников (${when(st.m)}) размещено в общедоступных местах (ч. 4 ст. 45 ЖК РФ):`),
+    table([10, 60, 30], ["№", "Место (доска объявлений: подъезд или двор)", "Время размещения"], ["1", "2", "3", "4"].map((n) => [n, "", ""])),
+    p("Доски объявлений должны быть во всех подъездах либо на участке дома. К акту приложите фотографии."),
+    ...[1, 2, 3].map(() => p(`${L}${L}, помещение № _____, подпись ${S}`))];
+
+  const attendance = (st) => [APPENDIX(st, "attendance"), title("СПИСОК\nприсутствующих и приглашённых лиц"), p(`Адрес дома: ${or(st.house.address)}. Очное обсуждение: ${date(st.m.startDate)} в ${or(st.m.startTime, S)}, ${or(st.m.place)}.`),
+    h("Присутствующие лица"), table([6, 12, 34, 28, 20], ["№", "Помещ.", "Собственник (ФИО, для организации название и ОГРН)", "Представитель и реквизиты доверенности", "Подпись"], st.owners.map((o, i) => [String(i + 1), o.room, o.name + (o.kind === "org" ? `, ОГРН ${or(o.ogrn, S)}` : ""), "", ""])),
+    h("Приглашённые лица"), table([6, 34, 24, 20, 16], ["№", "ФИО, организация и ОГРН", "Документ о полномочиях", "Цель участия", "Подпись"], ["1", "2", "3"].map((n) => [n, "", "", "", ""]))];
+
+  // ---------- после голосования ----------
+  function personLine(st, name) {
+    const key = O.nameKey(name), o = st.owners.find((x) => O.people(x).includes(key));
+    return `${or(name)}${o ? `, помещение № ${o.room}${regText(o) ? `, право собственности ${regText(o)}` : `, право собственности № ${L}`}` : ""}`;
+  }
+  const VOTES = [["yes", "«за»"], ["no", "«против»"], ["abs", "«воздержался»"]];
+
+  function minutes(st, t) {
+    const m = st.m, done = t && !t.blocked.length && t.ready, b = [];
+    const val = (x) => (done ? x : S), qs = O.agenda(st), has = (id) => qs.some((q) => q.qid === id);
+    b.push(title("ПРОТОКОЛ\nобщего собрания собственников помещений в многоквартирном доме"));
+    b.push(p(`№ ${or(m.gisId, `${L} (уникальный идентификатор собрания из ГИС ЖКХ)`)}`), p(`Дата протокола (окончание подсчёта голосов): ${date(m.countDate)}`));
+    b.push(p(`Место проведения: ${or(m.form === "live" ? m.place : m.collect)}`), p(`Дата и время голосования: ${when(m)}`));
+    b.push(h(`${m.kind === "year" ? "Годовое" : "Внеочередное"} общее собрание собственников помещений в многоквартирном доме по адресу: ${or(st.house.address)}. Форма проведения: ${O.FORMS[m.form]}`));
+    if (m.form === "mixed") b.push(p(`Очное обсуждение: ${date(m.startDate)} в ${or(m.startTime, S)}, ${or(m.place)}.`));
+    if (m.form === "remote") b.push(p(`Очное собрание с такой же повесткой ${date(m.failedDate)} не имело кворума.`));
+    b.push(h("Вводная часть"), p("Инициатор общего собрания:"), ...initiator(st, true).map(p));
+    for (const [id, label] of [["chair", "Председательствующий"], ["secretary", "Секретарь"]])
+      b.push(p(`${label}: ${has(id) ? `${or(st.people[id])} (вопрос об избрании включён в повестку)` : personLine(st, st.people[id])}`));
+    b.push(p(`Подсчёт голосов: ${has("counters") ? `${or(st.people.counters)} (вопрос об избрании включён в повестку)` : O.list(st.people.counters).map((x) => personLine(st, x)).join("; ") || L}`));
+    b.push(table([72, 28], null, [
+      ["Общая площадь жилых и нежилых помещений собственников, м²", done ? O.fmt(t.total) : O.fmt(O.num(st.house.area) || { n: 0n, d: 1n })],
+      ["Площадь помещений собственников, принявших участие в голосовании, м²", val(done && O.fmt(t.part))],
+      ["Общее количество собственников помещений", String(O.countPeople(st.owners) || S)],
+      ["Количество лиц, принявших участие в голосовании", val(done && String(t.cameCount))],
+      ["Количество голосов участников (1 м² = 1 голос)", val(done && `${O.fmt(t.part)} (${O.pct(t.part, t.total)})`)]]));
+    b.push(p(!done ? `Кворум (более 50% голосов): ${L}` : t.quorum ? "Кворум имеется: участники обладают более чем 50% голосов. Общее собрание правомочно (ч. 3 ст. 45 ЖК РФ)."
+      : "Кворум отсутствует: участники не обладают более чем 50% голосов. Общее собрание неправомочно, решения не приняты (ч. 3 ст. 45 ЖК РФ)."));
+    b.push(p("Повестка дня:"), ...qs.map((q) => p(`${q.no}. ${q.q}`)));
+    b.push(h("Основная часть"));
+    qs.forEach((q, i) => {
+      const r = done ? t.items[i] : null;
+      b.push(h(`ВОПРОС, ПОСТАВЛЕННЫЙ НА ГОЛОСОВАНИЕ № ${q.no}`), p(q.q), p(`ПРЕДЛОЖЕНО: ${q.a}`), p(`РЕШИЛИ (ПОСТАНОВИЛИ) по вопросу № ${q.no} «${q.q}»:`));
+      const inPart = q.rule === "part";
+      b.push(table([34, 28, 38], ["Вариант", "Количество голосов", inPart ? "Доля от голосов участников" : "Доля от всех голосов дома"], [
+        ...VOTES.map(([k, n]) => [n, r ? O.fmt(r.v[k]) : "", r ? O.pct(r.v[k], r.base) : ""]),
+        ...(r && r.v.bad.n ? [["голоса не подсчитаны (ч. 6 ст. 48 ЖК РФ)", O.fmt(r.v.bad), O.pct(r.v.bad, r.base)]] : [])]));
+      if (q.rule) b.push(p(`Для принятия решения нужно: ${O.THRESHOLDS[q.rule].full}.`));
+      b.push(p(!r ? `Решение: ${L}` : r.accepted ? `Решение принято: ${q.a}` : t.quorum ? "Решение не принято: необходимого большинства голосов нет." : "Решение не принято: нет кворума."));
+    });
+    b.push(p(`Место (адрес) хранения копий протоколов и решений собственников: ${or(m.storage)}`));
+    b.push(h("Приложения"), ...appendices(st).map((x, i) => p(`${i + 1}. ${x.t}`)));
+    b.push(h("Подписи"), ...signers(st, done ? t : null).map(([role, name]) => p(`${role}: ${S}${S} / ${name ? initials(name) : L} / дата ${S}`)));
+    b.push(small("Страницы протокола и каждого приложения пронумеруйте и сшейте. Последнюю страницу подписывает председательствующий (п. 19 Требований, приказ Минстроя России № 266/пр)."));
+    return b;
+  }
+
+  /** П. 4, 21 Требований № 266/пр в ред. приказа № 276/пр: кто подписывает протокол. */
+  function signers(st, t) {
+    const got = (id) => { const x = t && t.items.find((q) => q.qid === id); return x ? x.accepted : null; };
+    const out = [["Председательствующий на собрании", st.people.chair], ["Секретарь собрания", st.people.secretary]];
+    const cnt = O.list(st.people.counters);
+    (cnt.length ? cnt : [""]).forEach((x) => out.push(["Подсчёт голосов проводил(а)", x]));
+    if (got("chair") === false || got("counters") === false) out.push(["Инициатор собрания", st.init.kind === "org" ? "" : st.init.name]);
+    const inAgenda = st.agenda.some((x) => x.qid === "council");
+    if (inAgenda && got("council") !== false) O.list(st.people.council).forEach((x) => out.push(["Избранный член совета дома", x]));
+    return out;
+  }
+  const appendices = (st) => [
+    { id: "participants", t: "Сведения о лицах, принявших участие в общем собрании" },
+    { id: "notice", t: "Копия сообщения о проведении общего собрания" },
+    { id: "told", t: { board: "Акт о размещении сообщения о проведении общего собрания", mail: "Документы о направлении сообщений заказными письмами" }[st.m.noticeWay] || "Реестр вручения сообщений о проведении общего собрания" },
+    ...(st.m.form === "remote" ? [] : [{ id: "attendance", t: "Список присутствующих и приглашённых лиц" }]),
+    { id: "owners", t: "Реестр собственников помещений" },
+    { id: "ballots", t: "Решения (бюллетени) собственников" },
+    { id: "powers", t: "Документы о полномочиях представителей (при наличии)" },
+    { id: "papers", t: "Документы, рассмотренные собранием (при наличии)" },
+  ];
+
+  const participants = (st, t) => [APPENDIX(st, "participants"), title("СВЕДЕНИЯ\nо лицах, принявших участие в общем собрании"), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}.`),
+    table([10, 20, 45, 25], ["№", "Помещение", "Участник", "Голосов"], t.came.map((o, i) => [String(i + 1), o.room, masked(o), voteText(o)])),
+    p(`Всего голосов: ${O.fmt(t.part)}`), small("По п. 16 Требований № 266/пр для граждан указаны только имя и первая буква фамилии.")];
+
+  function results(st, t) {
+    return [title("ИТОГИ\nобщего собрания собственников помещений в многоквартирном доме"), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}, форма: ${O.FORMS[st.m.form]}.`),
+      p(`Участвовали собственники, обладающие ${O.fmt(t.part)} голосами из ${O.fmt(t.total)} (${O.pct(t.part, t.total)}). ${t.quorum ? "Кворум имеется." : "Кворума нет, решения не приняты."}`),
+      table([6, 46, 13, 13, 22], ["№", "Вопрос и решение", "За", "Против", "Итог"], t.items.map((q) => [String(q.no), `${q.q}\n${q.a}`, O.fmt(q.v.yes), O.fmt(q.v.no), q.accepted ? "Решение принято" : "Решение не принято"])),
+      p(`Копии протокола и решений хранятся: ${or(st.m.storage)}`), p(`Инициатор собрания: ${S}${S} / ${st.init.kind === "org" ? L : initials(st.init.name)} /`)];
+  }
+
+  /** П. 19 Требований: номер приложения - на первом листе. Для бумаг без своей формы это титульный лист. */
+  const covers = (st) => appendices(st).filter((x) => ["ballots", "powers", "papers"].includes(x.id) || (x.id === "told" && st.m.noticeWay === "mail"))
+    .flatMap((x, i) => [...(i ? [pb] : []), APPENDIX(st, x.id), title(x.t), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}.`), p(`Количество документов: ${S}, листов: ${S}.`), small("Титульный лист. Подшейте за ним документы, если их нет - не печатайте.")]);
+
+  function handover(st) {
+    const direct = st.m.manage === "direct";
+    return [title("АКТ\nприёма-передачи подлинников решений и протокола общего собрания собственников"), p(`Адрес дома: ${or(st.house.address)}`), p(`Дата передачи: ${date("")}`),
+      p("Передал инициатор общего собрания:"), ...initiator(st, true).map(p),
+      p(`Принял: ${direct ? "орган государственного жилищного надзора" : or(st.m.org)}`), p(`Фамилия, имя, отчество и должность принявшего: ${L}${L}`),
+      p(`Реквизиты протокола: № ${or(st.m.gisId)} от ${date(st.m.countDate)}`),
+      table([8, 67, 25], ["№", "Документ", "Количество листов"], [["1", "Протокол общего собрания (подлинник)", ""], ...appendices(st).map((x, i) => [String(i + 2), x.t, ""])]),
+      p(`Передал: ${S}${S} / ${st.init.kind === "org" ? L : initials(st.init.name)} / дата ${S}`), p(`Принял: ${S}${S} / ${L} / дата ${S}`)];
+  }
+
+  const calendarDoc = (st) => [title("КАЛЕНДАРЬ СОБРАНИЯ"), p(`Адрес дома: ${or(st.house.address)}`),
+    table([16, 36, 26, 22], ["Срок", "Что сделать", "Подробности", "Норма"], O.calendar(st).map((x) => [O.ruDate(x.date) + (x.weekend ? "\nвыходной, сделайте раньше" : ""), x.title, x.note, x.law])),
+    small(`Нормы сверены ${O.CHECKED}. Перед собранием проверьте, не изменились ли они.`)];
+
+  /** Состав комплекта. stage: before - до собрания, after - после подсчёта. */
+  function build(st, t) {
+    const after = Boolean(t && !t.blocked.length && t.ready);
+    const rows = O.check(st).every((x) => !(x.lvl === "stop" && x.step === 2)) && O.num(st.house.area);
+    const set = [{ id: "notice", stage: "before", name: "Сообщение о собрании", blocks: notice(st) }];
+    if (rows && st.owners.length) {
+      set.push({ id: "ballots", stage: "before", name: "Бюллетени", blocks: ballots(st) }, { id: "owners", stage: "before", name: "Реестр собственников", blocks: ownersList(st) });
+      if (st.m.noticeWay === "sign") set.push({ id: "delivery", stage: "before", name: "Реестр вручения", blocks: delivery(st) });
+      if (st.m.form !== "remote") set.push({ id: "attendance", stage: "before", name: "Список присутствующих", blocks: attendance(st) });
+    } else set.push({ id: "ballots", stage: "before", name: "Бюллетень", blocks: ballot(st, null) });
+    if (st.m.noticeWay === "board") set.push({ id: "posting", stage: "before", name: "Акт о размещении", blocks: posting(st) });
+    set.push({ id: "calendar", stage: "before", name: "Календарь", blocks: calendarDoc(st) });
+    set.push({ id: "minutes", stage: after ? "after" : "before", name: after ? "Протокол" : "Протокол (бланк)", blocks: minutes(st, t) });
+    if (after) set.push({ id: "participants", stage: "after", name: "Сведения об участниках", blocks: participants(st, t) }, { id: "results", stage: "after", name: "Итоги для жителей", blocks: results(st, t) },
+      { id: "noticeCopy", stage: "after", name: "Копия сообщения", blocks: [APPENDIX(st, "notice"), ...notice(st)] }, { id: "covers", stage: "after", name: "Титулы приложений", blocks: covers(st) });
+    set.push({ id: "handover", stage: after ? "after" : "before", name: "Акт передачи подлинников", blocks: handover(st) });
+    return set;
+  }
+
+  Object.assign(O, { build, signers, masked, initials });
+})(globalThis);
+
+/* Блоки документа -> HTML для предпросмотра и настоящий файл Word (.docx), без внешних библиотек. */
+(function (root) {
+  "use strict";
+  const O = root.OSS;
+  // eslint-disable-next-line no-control-regex
+  const esc = (s) => String(s ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // ---------- предпросмотр ----------
+  function toHtml(blocks) {
+    const br = (t) => esc(t).replace(/\n/g, "<br>");
+    return blocks.map((b) => {
+      if (b.k === "pb") return '<div class="pb"></div>';
+      if (b.k !== "table") return `<p class="d-${b.k}">${br(b.t)}</p>`;
+      const cols = b.w.map((w) => `<col style="width:${w}%">`).join("");
+      const head = b.head ? `<thead><tr>${b.head.map((x) => `<th>${br(x)}</th>`).join("")}</tr></thead>` : "";
+      return `<table><colgroup>${cols}</colgroup>${head}<tbody>${b.rows.map((r) => `<tr>${r.map((x) => `<td>${br(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }).join("");
+  }
+
+  // ---------- Word ----------
+  const W = 9638; // ширина текста A4 при полях 20 мм, в двадцатых пункта
+  const STYLE = {
+    p: { jc: "both", after: 80 }, h: { jc: "left", after: 80, before: 160, b: 1, keep: 1 }, title: { jc: "center", after: 200, b: 1, keep: 1 },
+    right: { jc: "right", after: 120, sz: 20 }, small: { jc: "both", after: 80, before: 80, sz: 18 }, cell: { jc: "left", after: 0, sz: 20 }, th: { jc: "center", after: 0, sz: 20, b: 1 },
+  };
+  function para(text, kind) {
+    const s = STYLE[kind], rpr = (s.b ? "<w:b/>" : "") + (s.sz ? `<w:sz w:val="${s.sz}"/><w:szCs w:val="${s.sz}"/>` : "");
+    const runs = String(text ?? "").split("\n").map((x, i) => `<w:r>${rpr ? `<w:rPr>${rpr}</w:rPr>` : ""}${i ? "<w:br/>" : ""}<w:t xml:space="preserve">${esc(x)}</w:t></w:r>`).join("");
+    return `<w:p><w:pPr>${s.keep ? "<w:keepNext/>" : ""}<w:spacing w:before="${s.before || 0}" w:after="${s.after}"/><w:jc w:val="${s.jc === "both" && /__/.test(text) ? "left" : s.jc}"/></w:pPr>${runs}</w:p>`;
+  }
+  function wtable(b) {
+    const w = b.w.map((x) => Math.round((W * x) / 100));
+    const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? "<w:tblHeader/>" : ""}</w:trPr>${cells.map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${para(c, head ? "th" : "cell")}</w:tc>`).join("")}</w:tr>`;
+    const side = ["top", "left", "bottom", "right", "insideH", "insideV"].map((x) => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join("");
+    return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${side}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${b.head ? row(b.head, true) : ""}${b.rows.map((r) => row(r)).join("")}</w:tbl>${para("", "cell")}`;
+  }
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  function toDocx(blocks) {
+    const body = blocks.map((b) => (b.k === "pb" ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.k === "table" ? wtable(b) : para(b.t, b.k))).join("");
+    const office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", pkg = "http://schemas.openxmlformats.org/package/2006", mime = "application/vnd.openxmlformats-officedocument.wordprocessingml";
+    return zip([
+      ["[Content_Types].xml", `${X}<Types xmlns="${pkg}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${mime}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${mime}.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="${mime}.footer+xml"/></Types>`],
+      ["_rels/.rels", `${X}<Relationships xmlns="${pkg}/relationships"><Relationship Id="rId1" Type="${office}/officeDocument" Target="word/document.xml"/></Relationships>`],
+      ["word/_rels/document.xml.rels", `${X}<Relationships xmlns="${pkg}/relationships"><Relationship Id="rId1" Type="${office}/styles" Target="styles.xml"/><Relationship Id="rId2" Type="${office}/footer" Target="footer1.xml"/></Relationships>`],
+      ["word/styles.xml", `${X}<w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="ru-RU"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
+      ["word/footer1.xml", `${X}<w:ftr ${NS}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`],
+      ["word/document.xml", `${X}<w:document ${NS}><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+    ]);
+  }
+
+  // ---------- zip без сжатия ----------
+  const CRC = Array.from({ length: 256 }, (_, n) => { let c = n; for (let i = 0; i < 8; i++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; return c >>> 0; });
+  const crc32 = (u8) => { let c = 0xffffffff; for (const x of u8) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  /** files: [[имя, текст или байты]] -> Uint8Array */
+  function zip(files) {
+    const enc = new TextEncoder(), parts = [], dir = [];
+    let at = 0;
+    for (const [name, data] of files) {
+      const nm = enc.encode(name), u = typeof data === "string" ? enc.encode(data) : data, crc = crc32(u);
+      const meta = (sig, central) => {
+        const v = new DataView(new ArrayBuffer(central ? 46 : 30)); let i = 0;
+        const w2 = (x) => { v.setUint16(i, x, true); i += 2; }, w4 = (x) => { v.setUint32(i, x, true); i += 4; };
+        w4(sig); if (central) w2(20);
+        w2(20); w2(0x800); w2(0); w2(0); w2(0x21); w4(crc); w4(u.length); w4(u.length); w2(nm.length); w2(0);
+        if (central) { w2(0); w2(0); w2(0); w4(0); w4(at); }
+        return new Uint8Array(v.buffer);
+      };
+      dir.push(meta(0x02014b50, true), nm);
+      const head = meta(0x04034b50, false);
+      parts.push(head, nm, u);
+      at += head.length + nm.length + u.length;
+    }
+    const dirLen = dir.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, dirLen, true); e.setUint32(16, at, true);
+    const all = [...parts, ...dir, new Uint8Array(e.buffer)], out = new Uint8Array(all.reduce((s, x) => s + x.length, 0));
+    let o = 0;
+    for (const x of all) { out.set(x, o); o += x.length; }
+    return out;
+  }
+
+  Object.assign(O, { esc, toHtml, toDocx, zip });
+})(globalThis);
+
+/* Экран: шаги, ввод, предпросмотр, скачивание. Состояние живёт только в памяти страницы. */
+(function () {
+  "use strict";
+  const O = globalThis.OSS, $ = (s) => document.querySelector(s), e = O.esc;
+  const STEPS = ["Дом и собрание", "Собственники", "Повестка", "Документы", "Голоса", "Итоги"];
+  let step = 1, docId = "notice", filter = "", dirty = false, seq = 1, opened = new Set();
+  const uid = () => `x${seq++}`;
+
+  const empty = () => ({
+    v: 1, house: { address: "", area: "" }, init: { kind: "person", name: "", room: "", phone: "", mail: "", addr: "", ogrn: "", post: "", site: "", boss: "" },
+    m: { kind: "extra", form: "mixed", noticeDate: "", noticeWay: "sign", startDate: "", startTime: "19:00", endDate: "", endTime: "20:00", failedDate: "", place: "", collect: "", materials: "", storage: "", announce: "", manage: "uk", org: "", gisId: "", countDate: "" },
+    people: { chair: "", secretary: "", counters: "", council: "", councilChair: "" },
+    owners: [], agenda: O.QUESTIONS.filter((q) => q.on).map((q) => ({ uid: uid(), qid: q.id, p: {} })), ballots: {},
+  });
+  let st = empty(), removed = {}; // снятый вопрос помним вместе с голосами: галочку могли снять случайно
+
+  // ---------- поля ----------
+  const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), st);
+  function set(path, v) {
+    const ks = path.split("."), last = ks.pop();
+    ks.reduce((o, k) => (o[k] ??= {}), st)[last] = v;
+    dirty = true;
+  }
+  const fld = (path, label, o = {}) => {
+    const v = get(path) ?? "", at = `data-p="${path}"${o.re ? " data-re" : ""}`;
+    const box = o.opts ? `<select ${at}>${o.opts.map(([k, t]) => `<option value="${k}"${k === v ? " selected" : ""}>${e(t)}</option>`).join("")}</select>`
+      : o.area ? `<textarea ${at} placeholder="${e(o.ph)}">${e(v)}</textarea>`
+      : `<input ${at} type="${o.type || "text"}" value="${e(v)}" placeholder="${e(o.ph)}"${o.dec ? ' inputmode="decimal"' : ""} autocomplete="off">`;
+    return `<label class="fld ${o.cls || ""}"><span>${e(label)}</span>${box}</label>`;
+  };
+  const card = (h, sub, body) => `<section class="card"><h2>${h}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${body}</section>`;
+  const next = (n, t) => `<div class="row"><button class="btn pri" data-go="${n}">${t}</button></div>`;
+
+  // ---------- шаги ----------
+  function s1() {
+    const m = st.m, live = m.form === "live", remote = m.form === "remote", org = st.init.kind === "org";
+    return card("Дом", "Общую площадь помещений смотрите в ГИС ЖКХ или спросите у управляющей организации. Подъезды, чердак и подвал в неё не входят.",
+      `<div class="grid">${fld("house.address", "Адрес дома", { cls: "wide", ph: "г. Ярославль, ул. ..., д. ..." })}${fld("house.area", "Площадь жилых и нежилых помещений, м²", { dec: 1, ph: "3 450,6" })}
+      ${fld("m.manage", "Кто управляет домом", { re: 1, opts: [["uk", "Управляющая организация"], ["tsj", "ТСЖ, ЖСК"], ["direct", "Сами собственники (непосредственно)"]] })}${m.manage === "direct" ? "" : fld("m.org", "Название", { ph: "ООО «Управляющая компания»" })}</div>`)
+    + card("Кто проводит собрание", "Созвать собрание может любой собственник. Паспорт программа не спрашивает: в протоколе будет строка для записи от руки.",
+      `<div class="grid">${fld("init.kind", "Инициатор", { re: 1, opts: [["person", "Собственник, человек"], ["org", "Организация"]] })}${fld("init.name", org ? "Полное название" : "Фамилия, имя, отчество")}
+      ${org ? fld("init.ogrn", "ОГРН") : fld("init.room", "Номер помещения")}${fld("init.phone", "Телефон (попадёт в сообщение)")}${org ? fld("init.addr", "Адрес организации") + fld("init.post", "Почтовый адрес") + fld("init.mail", "Электронная почта") + fld("init.site", "Сайт, если есть") + fld("init.boss", "Кто представляет: должность, приказ или протокол о назначении", { cls: "wide" }) : ""}</div>`)
+    + card("Собрание", "Удобнее всего очно-заочная форма: сначала встреча, потом сбор бюллетеней.",
+      `<div class="grid">${fld("m.form", "Форма", { re: 1, opts: [["mixed", "Очно-заочная"], ["live", "Очная"], ["remote", "Заочная на бумаге"]] })}${fld("m.kind", "Вид", { opts: [["extra", "Внеочередное"], ["year", "Годовое"]] })}
+      ${remote ? fld("m.failedDate", "Когда было очное собрание без кворума", { type: "date" }) : ""}
+      ${fld("m.startDate", remote ? "Начало приёма бюллетеней" : "Дата встречи", { type: "date" })}${fld("m.startTime", "Время начала", { type: "time" })}
+      ${live ? "" : fld("m.endDate", "Последний день приёма бюллетеней", { type: "date" })}${fld("m.endTime", live ? "Время окончания голосования" : "До какого времени", { type: "time" })}
+      ${remote ? "" : fld("m.place", "Место встречи", { cls: "wide", ph: "двор дома у подъезда № 1" })}${live ? "" : fld("m.collect", "Куда сдавать бюллетени", { cls: "wide", ph: "адрес и помещение" })}
+      ${fld("m.materials", "Где посмотреть материалы собрания", { cls: "wide", ph: "кв. 5, по будням с 18:00 до 20:00" })}
+      ${fld("m.noticeDate", "Когда сообщите о собрании", { type: "date" })}${fld("m.noticeWay", "Как сообщите", { opts: [["sign", "Под подпись каждому"], ["board", "На досках объявлений"], ["mail", "Заказными письмами"]] })}
+      ${fld("m.storage", "Где будут храниться копии документов", { cls: "wide", ph: "офис управляющей организации, адрес" })}${fld("m.announce", "Где повесите итоги", { cls: "wide", ph: "доски объявлений на первых этажах подъездов" })}</div>
+      <p class="note">Сообщение о собрании размещают ещё и в ГИС ЖКХ, это обязательно при любом способе. Там же появится номер будущего протокола.</p>`)
+    + live1(1) + next(2, "Дальше: собственники");
+  }
+
+  function s2() {
+    const rows = st.owners.map((o, i) => `<div class="own" data-room="${e(o.room)}">${fld(`owners.${i}.room`, "Помещ.")}${fld(`owners.${i}.name`, "Собственник", { cls: "w2" })}${fld(`owners.${i}.area`, "Площадь", { dec: 1 })}${fld(`owners.${i}.share`, "Доля")}
+      ${fld(`owners.${i}.reg`, "№ регистрации")}${fld(`owners.${i}.regDate`, "Дата регистр.", { type: "date" })}${fld(`owners.${i}.kind`, "Кто", { re: 1, opts: [["person", "Человек"], ["org", "Организация"]] })}<button class="btn del" data-del="${i}" aria-label="Убрать строку ${i + 1}" title="Убрать строку">×</button>${o.kind === "org" ? fld(`owners.${i}.ogrn`, "ОГРН организации", { cls: "ogrn" }) : ""}</div>`).join("");
+    return card("Список собственников", "Инициатор вправе получить реестр собственников у управляющей организации или ТСЖ: они обязаны выдать его за 5 дней после письменного обращения (ч. 3.1 ст. 45 ЖК РФ).",
+      `<label class="fld"><span>Вставьте строки из Excel: помещение, собственник, площадь, доля, номер регистрации, дата регистрации</span><textarea id="paste" placeholder="12&#9;Иванов Иван Иванович&#9;54,3&#9;1/2&#9;76:23:000000:1-76/001&#9;15.03.2019"></textarea></label>
+      <div class="row" style="margin:12px 0"><button class="btn pri" data-do="paste">Добавить строки</button><button class="btn" data-do="addOwner">Добавить одного</button>${st.owners.length ? '<button class="btn line" data-do="clearOwners">Очистить список</button>' : ""}</div>
+      <div id="pasteMsg" aria-live="polite"></div>
+      <p class="note">Площадь пишите полную, даже если доля 1/2. Каждый совладелец - отдельная строка. Супругов с общей совместной собственностью без долей впишите одной строкой через запятую, доля 1.</p>`)
+    + live1(2) + (rows ? card(`Собственники: ${st.owners.length}`, "", `<div class="owners">${rows}</div>`) : "") + next(3, "Дальше: повестка");
+  }
+
+  const PEOPLE = { chair: ["Председатель собрания", "Фамилия Имя Отчество"], secretary: ["Секретарь собрания", "Фамилия Имя Отчество"], counters: ["Кто считает голоса, через запятую", "Фамилия Имя Отчество, ..."], council: ["Состав совета, через запятую", "Фамилия Имя Отчество, ..."], councilChair: ["Председатель совета", "Фамилия Имя Отчество"] };
+  function s3() {
+    const groups = [...new Set(O.QUESTIONS.map((q) => q.group))];
+    const fields = (d, i) => {
+      const it = st.agenda[i];
+      return `<div class="in"><div class="grid">${(d.needs || []).map((k) => (PEOPLE[k] ? fld(`people.${k}`, PEOPLE[k][0], { cls: "wide", ph: PEOPLE[k][1] }) : fld(`m.${k}`, k === "storage" ? "Место хранения" : "Место размещения", { cls: "wide" }))).join("")}
+        ${(d.fields || []).map((f) => fld(`agenda.${i}.p.${f.id}`, f.label, { ph: f.ph, cls: d.fields.length < 3 || d.id === "own" ? "wide" : "" })).join("")}
+        ${d.id === "own" ? fld(`agenda.${i}.rule`, "Сколько голосов нужно", { cls: "wide", re: 1, opts: [["", "Выберите"], ...Object.entries(O.THRESHOLDS).map(([k, t]) => [k, `${t.short}: ${t.hint}`])] }) : ""}</div>
+        ${d.tip ? `<p class="note">${e(d.tip)}</p>` : ""}${d.id === "own" ? `<button class="btn line" data-off="${it.uid}" style="margin-top:10px">Убрать вопрос</button>`
+          : `<details><summary class="note" style="cursor:pointer">Изменить текст решения</summary>${fld(`agenda.${i}.text`, "Свой текст вместо готового", { area: 1, ph: O.agenda(st)[i].a })}</details>`}</div>`;
+    };
+    const one = (d) => {
+      const i = st.agenda.findIndex((x) => x.qid === d.id), rule = O.POINTS[d.point] || "part";
+      return `<div class="q"><label><input type="checkbox" data-q="${d.id}"${i >= 0 ? " checked" : ""}><span>${e(d.name)} <span class="tag ${rule}">${e(O.THRESHOLDS[rule].short)}</span><small>${e(d.law)}</small></span></label>${i >= 0 ? fields(d, i) : ""}</div>`;
+    };
+    const own = st.agenda.map((x, i) => (x.qid === "own" ? `<div class="q"><b>Свой вопрос</b>${fields(O.OWN, i)}</div>` : "")).join("");
+    const lack = ["chair", "secretary", "counters"].filter((k) => !st.agenda.some((x) => x.qid === k));
+    return card("Повестка", "Отметьте вопросы. Рядом указано, сколько голосов нужно для решения.", groups.map((g) => `<h3>${e(g)}</h3>${O.QUESTIONS.filter((q) => q.group === g).map(one).join("")}`).join("")
+      + `<h3>Свои вопросы</h3>${own}<button class="btn" data-do="own">Добавить свой вопрос</button>`)
+      + (lack.length ? card("Кто подпишет протокол", "Эти люди не выбраны в повестке, значит, они уже избраны раньше.", `<div class="grid">${lack.map((k) => fld(`people.${k}`, PEOPLE[k][0], { cls: "wide" })).join("")}</div>`) : "")
+      + live1(3) + next(4, "Дальше: документы");
+  }
+
+  const calHtml = () => { const c = O.calendar(st); return c.length ? c.map((x) => `<div class="cal"><b>${O.ruDate(x.date)}</b><div>${e(x.title)}<small>${x.weekend ? "Выходной, сделайте раньше. " : ""}${e(x.note)}${x.note && !/\.$/.test(x.note) ? "." : ""} ${e(x.law)}</small></div></div>`).join("") : '<p class="note">Укажите даты собрания, и здесь появятся сроки.</p>'; };
+  function docsHtml(stage) {
+    const set = kit().filter((d) => d.stage === stage);
+    if (!set.length) return "";
+    if (!set.some((d) => d.id === docId)) docId = set[0].id;
+    const cur = set.find((d) => d.id === docId), many = cur.id === "ballots" && st.owners.length > 3;
+    const cut = many ? cur.blocks.slice(0, cur.blocks.findIndex((b) => b.k === "pb")) : cur.blocks;
+    return `<div class="row" style="margin-bottom:14px"><button class="btn pri" data-zip="${stage}">Скачать весь комплект</button><button class="btn" data-print="${stage}">Печать или PDF</button></div>
+      <div class="docs" role="group" aria-label="Документы">${set.map((d) => `<button class="btn" data-doc="${d.id}" aria-pressed="${d.id === docId}">${e(d.name)}</button>`).join("")}</div>
+      <div class="row" style="margin-bottom:10px"><button class="btn line" data-one="${cur.id}">Скачать «${e(cur.name)}» в Word</button>${many ? `<span class="note">Показан первый бюллетень из ${st.owners.length}. В файле все.</span>` : ""}</div><div class="paper" tabindex="0" aria-label="Предпросмотр: ${e(cur.name)}">${O.toHtml(cut)}</div>`;
+  }
+  const allMsgs = () => { const x = O.check(st); return x.length ? x.map((y) => `<div class="msg ${y.lvl === "stop" ? "stop" : ""}"><button data-go="${y.step}">${e(y.msg)}</button></div>`).join("") : '<div class="msg ok">Данные заполнены, сроки соблюдены</div>'; };
+  const s4 = () => card("Проверка", "Документы можно скачать и с пробелами: на месте незаполненного будет линия для записи от руки.", allMsgs()) + card("Комплект до собрания", "Распечатайте, сообщите жителям и раздайте бюллетени.", docsHtml("before")) + card("Календарь сроков", "", calHtml()) + next(5, "Дальше: внести голоса");
+
+  // ---------- голоса ----------
+  const KINDS = [["yes", "за"], ["no", "против"], ["abs", "воздержался"], ["bad", "не считать"]];
+  function ballotState(o) {
+    const b = st.ballots[o.id];
+    if (!b || !b.got) return "нет бюллетеня";
+    const n = st.agenda.length - O.missing(st, o);
+    return n === st.agenda.length ? "внесён" : `отмечено ${n} из ${st.agenda.length}`;
+  }
+  const ballotBody = (o) => {
+    const b = st.ballots[o.id] || {}, base = `ballots.${o.id}`;
+    return `<div class="grid"><label class="row" style="cursor:pointer;min-height:46px"><input type="checkbox" data-got="${o.id}"${b.got ? " checked" : ""}> Бюллетень получен</label>${b.got ? fld(`${base}.date`, "Дата получения", { type: "date" }) : ""}</div>${b.got ? `<div class="row" style="margin:10px 0"><button class="btn" data-all="${o.id}">По всем вопросам «за»</button></div>` + O.agenda(st).map((q) => `<div class="vote" role="radiogroup" aria-label="Вопрос ${q.no}"><span>${q.no}. ${e(q.q)}</span><span class="o">${KINDS.map(([k, t]) => `<label><input type="radio" name="${o.id}-${q.uid}" data-v="${o.id}|${q.uid}|${k}"${(b.v || {})[q.uid] === k ? " checked" : ""}>${t}</label>`).join("")}</span></div>`).join("") : ""}`;
+  };
+  function quorumHtml() {
+    const t = O.tally(st);
+    if (t.blocked.length) return `<div class="msg stop">Подсчёт невозможен, сначала исправьте данные.</div>${t.blocked.map((x) => `<div class="msg stop">${e(x)}</div>`).join("")}`;
+    const w = Math.min(100, parseFloat(O.pct(t.part, t.total).replace(",", ".")));
+    return `<div class="kpis"><div class="kpi"><span>Проголосовали</span><b>${O.fmt(t.part)} м²</b></div><div class="kpi"><span>От всех голосов дома</span><b>${O.pct(t.part, t.total)}</b></div><div class="kpi"><span>Кворум</span><b>${t.quorum ? "есть" : "нет"}</b></div></div>
+      <div class="bar" role="img" aria-label="Проголосовали ${O.pct(t.part, t.total)}, для кворума нужно больше 50%"><i style="width:${w}%"></i><em style="left:50%"></em><small style="left:50%">больше 50%</small></div>
+      <p class="note">${t.quorum ? "Собрание состоялось." : `Для кворума нужно больше ${O.fmt(t.half)} м². ${O.cmp(t.part, t.half) === 0 ? "Сейчас ровно половина, этого недостаточно." : `До половины не хватает ${O.fmt(O.sub(t.half, t.part))} м².`}`}${t.late.length ? ` Опоздавших бюллетеней: ${t.late.length}, они не учтены.` : ""}</p>`;
+  }
+  function s5() {
+    const list = st.owners.filter((o) => !filter || O.roomKey(o.room).includes(O.roomKey(filter)) || O.nameKey(o.name).includes(O.nameKey(filter)));
+    return card("Кворум", "", `<div id="quorum" aria-live="polite">${quorumHtml()}</div>`)
+      + card("Бюллетени", "Откройте помещение и отметьте голоса. Если в вопросе несколько отметок или ни одной, выберите «не считать».",
+        st.owners.length ? `<label class="fld" style="margin-bottom:12px"><span>Найти помещение или собственника</span><input id="filter" value="${e(filter)}" autocomplete="off"></label>${list.map((o) => { const v = O.votesOf(o), on = opened.has(o.id); return `<details class="b" data-b="${o.id}"${on ? " open" : ""}><summary><span><b>${e(o.room)}</b> ${e(o.name)}</span><span>${v ? O.fmt(v) + " м²" : ""}<br><i data-s="${o.id}">${ballotState(o)}</i></span></summary><div class="in">${on ? ballotBody(o) : ""}</div></details>`; }).join("")}`
+          : '<p class="note">Сначала внесите собственников.</p><button class="btn" data-go="2">Перейти к списку</button>')
+      + `<div id="live">${msgs(5)}</div>` + next(6, "Дальше: итоги");
+  }
+  function s6() {
+    const t = O.tally(st), done = !t.blocked.length && t.ready;
+    const res = done ? t.items.map((q) => {
+      const verdict = q.accepted ? '<b class="y">Принято</b>' : `<b class="n">Не принято${t.quorum ? "" : ": нет кворума"}</b>`;
+      return `<div class="res"><p><b>${q.no}. ${e(q.q)}</b></p><p>${verdict}. За ${O.fmt(q.v.yes)}, против ${O.fmt(q.v.no)}, воздержались ${O.fmt(q.v.abs)}${q.v.bad.n ? `, не подсчитано ${O.fmt(q.v.bad)}` : ""}</p><p class="note">«За» - ${O.pct(q.v.yes, q.base)} ${q.rule === "part" ? "от голосов участников" : "от всех голосов дома"}. Нужно: ${e(O.THRESHOLDS[q.rule].short)}, ${q.rule === "two3" ? "то есть от" : "то есть больше"} ${O.fmt(q.need)}.</p></div>`;
+    }).join("") : [...t.blocked, ...(t.open || [])].map((x) => `<div class="msg stop">${e(x)}</div>`).join("") || '<div class="msg">Пока не внесено ни одного бюллетеня.</div>';
+    return card("Итоги голосования", "", `<div>${done ? quorumHtml() : ""}${res}</div>`)
+      + card("Данные протокола", "Номер протокола - это идентификатор собрания, который ГИС ЖКХ присваивает при размещении сообщения.", `<div class="grid">${fld("m.gisId", "Идентификатор собрания из ГИС ЖКХ")}${fld("m.countDate", "Дата, когда закончили подсчёт", { type: "date" })}</div>`)
+      + live1(6) + (done ? card("Комплект после собрания", "Подпишите протокол, сшейте с приложениями и передайте по акту.", docsHtml("after")) : "") + card("Календарь сроков", "", calHtml());
+  }
+
+  const msgs = (n) => O.check(st).filter((x) => x.step === n && touched(n)).map((x) => `<div class="msg ${x.lvl === "stop" ? "stop" : ""}">${e(x.msg)}</div>`).join("");
+  const live1 = (n) => `<div id="live" aria-live="polite">${msgs(n)}</div>`;
+  const visited = new Set();
+  const touched = (n) => visited.has(n);
+
+  // ---------- отрисовка ----------
+  const VIEW = [null, s1, s2, s3, s4, s5, s6];
+  function nav() {
+    const bad = new Set(O.check(st).filter((x) => x.lvl === "stop").map((x) => x.step));
+    $("#nav").innerHTML = STEPS.map((t, i) => `<button data-go="${i + 1}"${step === i + 1 ? ' aria-current="step"' : ""}>${i + 1}. ${t}${touched(i + 1) && bad.has(i + 1) ? '<span class="dot" role="img" aria-label="есть замечания"></span>' : ""}</button>`).join("");
+  }
+  function render() { $("#main").innerHTML = VIEW[step](); nav(); }
+  function live() { const l = $("#live"); if (l) l.innerHTML = msgs(step); const q = $("#quorum"); if (q) q.innerHTML = quorumHtml(); nav(); }
+  function go(n) {
+    visited.add(step); if (n >= 4) [1, 2, 3].forEach((x) => visited.add(x));
+    step = n; if (n > 4) visited.add(n); render(); scrollTo(0, $("nav").offsetTop);
+    const b = document.querySelector('[aria-current="step"]'); if (b) b.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+
+  // ---------- файлы ----------
+  function save(name, data, type) {
+    const a = document.createElement("a"), url = URL.createObjectURL(new Blob([data], { type }));
+    a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  const kit = () => O.build(st, O.tally(st));
+  function zipStage(stage) { save(stage === "before" ? "Комплект до собрания.zip" : "Комплект после собрания.zip", O.zip(kit().filter((d) => d.stage === stage).map((d, i) => [`${String(i + 1).padStart(2, "0")} ${d.name}.docx`, O.toDocx(d.blocks)])), "application/zip"); }
+  function printStage(stage) { $("#print").innerHTML = kit().filter((d) => d.stage === stage).map((d) => O.toHtml(d.blocks)).join('<div class="pb"></div>'); print(); }
+
+  /** Черновик - чужой файл, пока не доказано обратное: берём только известные поля и только строки. */
+  function load(text) {
+    const src = JSON.parse(text), clean = empty(), str = (v) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, 2000) : "");
+    if (!src || src.v !== 1 || !Array.isArray(src.owners) || !Array.isArray(src.agenda)) throw new Error("не черновик");
+    for (const k of ["house", "init", "m", "people"]) for (const f of Object.keys(clean[k])) if (src[k] && src[k][f] !== undefined) clean[k][f] = str(src[k][f]);
+    const pick = (v, ok, def) => (ok.includes(v) ? v : def);
+    clean.m.form = pick(clean.m.form, Object.keys(O.FORMS), "mixed"); clean.m.manage = pick(clean.m.manage, ["uk", "tsj", "direct"], "uk"); clean.init.kind = pick(clean.init.kind, ["person", "org"], "person");
+    const oid = new Map(), qid = new Map();
+    clean.owners = src.owners.slice(0, 5000).map((o) => { const id = uid(); oid.set(str(o.id), id); return { id, room: str(o.room), name: str(o.name), area: str(o.area), share: str(o.share), reg: str(o.reg), regDate: str(o.regDate), kind: pick(o.kind, ["person", "org"], "person"), ogrn: str(o.ogrn) }; });
+    clean.agenda = src.agenda.filter((q) => q && O.findQ(q.qid)).slice(0, 100).map((q) => { const id = uid(); qid.set(str(q.uid), id); return { uid: id, qid: q.qid, rule: str(q.rule), text: str(q.text), p: Object.fromEntries((O.findQ(q.qid).fields || []).map((f) => [f.id, str((q.p || {})[f.id])])) }; });
+    for (const [k, b] of Object.entries(src.ballots || {})) if (oid.has(k) && b) clean.ballots[oid.get(k)] = { got: b.got === true, date: str(b.date), v: Object.fromEntries(Object.entries(b.v || {}).filter(([q, v]) => qid.has(q) && ["yes", "no", "abs", "bad"].includes(v)).map(([q, v]) => [qid.get(q), v])) };
+    return clean;
+  }
+
+  // ---------- выдуманный дом ----------
+  function sample() {
+    const s = empty(), now = new Date(), today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10), d = (n) => O.addDays(today, n);
+    s.house = { address: "г. Примерск, ул. Выдуманная, д. 7", area: "620" };
+    Object.assign(s.init, { name: "Берёзова Анна Сергеевна", room: "1", phone: "+7 000 000-00-00" });
+    Object.assign(s.m, { noticeDate: d(8), startDate: d(21), endDate: d(35), place: "двор дома, у подъезда № 1", collect: "г. Примерск, ул. Выдуманная, д. 7, кв. 1", materials: "кв. 1, по будням с 18:00 до 20:00", storage: "ООО «Пример-Сервис», г. Примерск, ул. Условная, д. 1", announce: "доски объявлений на первых этажах подъездов", org: "ООО «Пример-Сервис»", gisId: "ПРИМЕР-0001", countDate: d(37) });
+    s.people = { chair: "Берёзова Анна Сергеевна", secretary: "Клёнов Пётр Ильич", counters: "Дубов Олег Иванович, Рябинина Вера Павловна", council: "Берёзова Анна Сергеевна, Клёнов Пётр Ильич, Дубов Олег Иванович", councilChair: "Берёзова Анна Сергеевна" };
+    s.owners = O.parseOwners("1\tБерёзова Анна Сергеевна\t60\t1\t00:00:000000:1-00/001\t10.02.2015\n2\tКлёнов Пётр Ильич\t45,5\t1/2\t00:00:000000:2-00/001\t11.03.2016\n2\tКлёнова Ольга Юрьевна\t45,5\t1/2\t00:00:000000:2-00/002\t11.03.2016\n3\tДубов Олег Иванович\t74,5\t1\t00:00:000000:3-00/001\t05.07.2018\n4\tРябинина Вера Павловна\t60\t1/3\n4\tРябинин Лев Павлович\t60\t1/3\n4\tРябинина Ида Павловна\t60\t1/3\n5\tЯсенев Марк Олегович\t45,5\t1\n6\tСоснина Инна Львовна\t74,5\t1\n7\tОльхов Денис Юрьевич\t60\t1\n8\tЛипова Нина Ивановна\t45,5\t1\nН1\tООО «Выдуманный магазин»\t94,5\t1").rows.map((o) => ({ id: uid(), ...o }));
+    s.agenda.push({ uid: uid(), qid: "repairPower", p: {} }, { uid: uid(), qid: "yard", p: { what: "установка скамеек и озеленение", money: "муниципальная программа благоустройства" } }, { uid: uid(), qid: "land", p: { what: "установка шлагбаума на въезде во двор", order: "свободный проезд экстренных служб, доступ всем собственникам" } });
+    s.owners.slice(0, 9).forEach((o, i) => { s.ballots[o.id] = { got: true, date: d(27), v: Object.fromEntries(s.agenda.map((q) => [q.uid, q.qid === "land" && i > 4 ? "no" : q.qid === "yard" && i === 3 ? "abs" : "yes"])) }; });
+    return s;
+  }
+
+  // ---------- события ----------
+  const lose = () => !dirty || confirm("Текущие данные будут заменены. Продолжить?");
+  const DO = {
+    sample() { if (!lose()) return; st = sample(); removed = {}; dirty = false; opened = new Set(); go(4); },
+    save() { save("Собрание, черновик.json", JSON.stringify(st), "application/json"); dirty = false; },
+    open() { $("#file").click(); },
+    paste() {
+      const r = O.parseOwners($("#paste").value);
+      st.owners.push(...r.rows.map((o) => ({ id: uid(), ...o }))); dirty = dirty || r.rows.length > 0; visited.add(2);
+      const left = r.bad.length ? $("#paste").value.split(/\r?\n/).filter((_, i) => r.bad.includes(i + 1)).join("\n") : "";
+      render(); $("#paste").value = left;
+      $("#pasteMsg").innerHTML = `<div class="msg ${r.bad.length || !r.rows.length ? "stop" : "ok"}">Добавлено строк: ${r.rows.length}.${r.bad.length ? ` Не разобраны: ${r.bad.length}, они остались в поле. Нужны номер, собственник, площадь числом и доля вида 1/2.` : ""}${r.dates.length ? ` Не понята дата регистрации, впишите её в список: помещения ${e(r.dates.join(", "))}.` : ""}</div>`;
+    },
+    addOwner() { st.owners.push({ id: uid(), room: "", name: "", area: "", share: "1", reg: "", regDate: "", kind: "person" }); dirty = true; render(); $(`[data-p="owners.${st.owners.length - 1}.room"]`).focus(); },
+    clearOwners() { if (confirm("Убрать всех собственников и внесённые голоса?")) { st.owners = []; st.ballots = {}; dirty = true; render(); } },
+    own() { st.agenda.push({ uid: uid(), qid: "own", rule: "", p: {} }); dirty = true; render(); },
+  };
+  const order = () => { const ids = O.QUESTIONS.map((q) => q.id); st.agenda.sort((a, b) => (a.qid === "own" ? 999 : ids.indexOf(a.qid)) - (b.qid === "own" ? 999 : ids.indexOf(b.qid))); };
+  /** Перерисовать, не потеряв прокрутку и фокус. */
+  function keepScroll(fn) {
+    const y = scrollY, a = document.activeElement, d = a && a.dataset, k = d && Object.keys(d)[0];
+    fn(); scrollTo(0, y);
+    const again = k && document.querySelector(`[data-${k}="${CSS.escape(d[k])}"]`);
+    if (again) again.focus({ preventScroll: true });
+  }
+  // «change» приходит между нажатием и отпусканием мыши: перерисовка в этот миг съела бы щелчок по кнопке
+  let down = false;
+  addEventListener("pointerdown", () => { down = true; }, true);
+  for (const x of ["pointerup", "pointercancel"]) addEventListener(x, () => { down = false; }, true);
+  function later(fn) { if (down) addEventListener("pointerup", () => setTimeout(fn), { once: true }); else setTimeout(fn); }
+
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    const d = b.dataset;
+    if (d.do) DO[d.do]();
+    else if (d.go) go(+d.go);
+    else if (d.del) { const [o] = st.owners.splice(+d.del, 1); delete st.ballots[o.id]; dirty = true; keepScroll(render); }
+    else if (d.off) {
+      if (!confirm("Убрать вопрос вместе с внесёнными голосами?")) return;
+      st.agenda = st.agenda.filter((x) => x.uid !== d.off); dirty = true; keepScroll(render); }
+    else if (d.doc) { docId = d.doc; keepScroll(render); }
+    else if (d.one) { const x = kit().find((y) => y.id === d.one); save(`${x.name}.docx`, O.toDocx(x.blocks), DOCX); }
+    else if (d.zip) zipStage(d.zip);
+    else if (d.print) printStage(d.print);
+    else if (d.all) { const x = st.ballots[d.all]; x.v = Object.fromEntries(st.agenda.map((q) => [q.uid, "yes"])); dirty = true; ballotRefresh(d.all, true); }
+  });
+  function ballotRefresh(id, body) {
+    const o = st.owners.find((x) => x.id === id), box = $(`[data-b="${id}"]`);
+    if (body) box.querySelector(".in").innerHTML = ballotBody(o);
+    box.querySelector("[data-s]").textContent = ballotState(o);
+    live();
+  }
+  document.addEventListener("input", (ev) => {
+    const t = ev.target, d = t.dataset;
+    if (d.p) { set(d.p, t.value); live(); }
+    else if (t.id === "filter") { filter = t.value; const at = t.selectionStart; keepScroll(render); const f = $("#filter"); f.focus(); f.setSelectionRange(at, at); }
+  });
+  document.addEventListener("change", (ev) => {
+    const t = ev.target, d = t.dataset;
+    if (d.re !== undefined) { visited.add(step); later(() => keepScroll(render)); }
+    else if (d.p) { visited.add(step); later(() => (step === 6 ? keepScroll(render) : live())); }
+    else if (d.q) { if (t.checked) st.agenda.push(removed[d.q] || { uid: uid(), qid: d.q, p: {} }); else { const i = st.agenda.findIndex((x) => x.qid === d.q); [removed[d.q]] = st.agenda.splice(i, 1); } order(); dirty = true; keepScroll(render); const c = $(`[data-q="${d.q}"]`); c.focus({ preventScroll: true }); }
+    else if (d.got) { st.ballots[d.got] = { v: {}, date: "", ...st.ballots[d.got], got: t.checked }; dirty = true; ballotRefresh(d.got, true); }
+    else if (d.v) { const [o, q, k] = d.v.split("|"); st.ballots[o].v[q] = k; dirty = true; ballotRefresh(o, false); }
+    else if (t.id === "file" && t.files[0]) {
+      const f = t.files[0]; t.value = "";
+      f.text().then(load).then((x) => { if (!lose()) return; st = x; removed = {}; dirty = false; opened = new Set(); go(4); }, () => alert("Этот файл не похож на черновик собрания. Выберите файл, который сохранила эта программа."));
+    }
+  });
+  document.addEventListener("toggle", (ev) => {
+    const id = ev.target.dataset && ev.target.dataset.b; if (!id) return;
+    if (ev.target.open) { opened.add(id); const box = ev.target.querySelector(".in"); if (!box.innerHTML) box.innerHTML = ballotBody(st.owners.find((x) => x.id === id)); } else opened.delete(id);
+  }, true);
+  addEventListener("beforeunload", (ev) => { if (dirty) ev.preventDefault(); });
+
+  $("#foot").innerHTML = `<p>Данные жильцов не покидают это устройство: страница не выходит в интернет и ничего не запоминает после закрытия. Чтобы продолжить позже, сохраните черновик в файл.</p>
+    <p>Нормы сверены ${O.CHECKED}: ${O.SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${e(t)}</a>`).join("; ")}. Программа помогает оформить документы и не заменяет юриста в споре.</p>`;
+  render();
+})();
+</script>
+</body>
+</html>
