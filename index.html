@@ -76,13 +76,14 @@ details.b .in{padding:0 12px 12px}
 .paper .d-right,#print .d-right{text-align:right;font-size:.85em}.paper .d-small,#print .d-small{font-size:.8em}
 .paper table,#print table{border-collapse:collapse;width:100%;margin:6px 0 12px;table-layout:fixed}
 .paper :is(td,th),#print :is(td,th){border:1px solid #000;padding:3px 5px;font-size:.86em;overflow-wrap:anywhere;text-align:left}.paper th,#print th{text-align:center}
+:is(.paper,#print) [data-tall] tbody td{height:2.4em}
 .paper .pb{border-top:2px dashed #999;margin:22px 0}
 #print{display:none}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:14px}
 @media (max-width:760px){.own{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;padding:12px}.own:not(:first-child) .fld>span{position:static;clip-path:none;width:auto;height:auto}.own :is(.w2,.ogrn){grid-column:1/-1}.own .del{grid-column:1/-1}
 .card{padding:16px}.q .in{margin-left:0}.row>.btn{flex:1 1 100%}.cal{grid-template-columns:1fr}.paper{font-size:13px}}
 @page{size:A4;margin:18mm 18mm 20mm;@bottom-center{content:counter(page);font:10pt "Times New Roman"}}
-@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block;color:#000;font:12pt/1.3 "Times New Roman",serif}#print .pb{break-after:page}#print tr{break-inside:avoid}#print .d-h,#print .d-title{break-after:avoid}#print thead{display:table-header-group}}
+@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block;color:#000;font:12pt/1.3 "Times New Roman",serif}#print .pb{break-after:page}#print tr,#print .keep{break-inside:avoid}#print .d-h,#print .d-title{break-after:avoid}#print thead{display:table-header-group}}
 </style>
 </head>
 <body>
@@ -100,6 +101,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
 (function (root) {
   "use strict";
   const CHECKED = "22.12.2026";
+  const VERSION = "1.1"; // номер выпуска: он же в release/ и SPEC.md
 
   // Пороги: ст. 46 ч. 1 ЖК РФ, ред. от 30.11.2026
   const THRESHOLDS = {
@@ -224,7 +226,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   /** Порог для вопроса повестки: из пункта ст. 44, для своего вопроса - выбор человека. */
   const thresholdOf = (item) => (item.qid === "own" ? (THRESHOLDS[item.rule] ? item.rule : null) : POINTS[find(item.qid).point] || "part");
 
-  root.OSS = Object.assign(root.OSS || {}, { CHECKED, THRESHOLDS, POINTS, QUESTIONS, OWN, FORMS, BAD_TITLE, SUSPECT, FOREIGN, SOURCES, findQ: find, thresholdOf });
+  root.OSS = Object.assign(root.OSS || {}, { CHECKED, VERSION, THRESHOLDS, POINTS, QUESTIONS, OWN, FORMS, BAD_TITLE, SUSPECT, FOREIGN, SOURCES, findQ: find, thresholdOf });
 })(globalThis);
 
 /* Подсчёт голосов в точных дробях, проверка данных и календарь сроков. Без доступа к странице. */
@@ -294,7 +296,9 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   /** «5», «кв. 5», «квартира № 5» - одно помещение; «пом. 5» - другое (нежилое), его ключ «п5». */
   const roomKey = (r) => String(r || "").toLowerCase().replace(/[\s.№]+/g, "").replace(/^(квартира|кв)/, "").replace(/^(нежилоепомещение|нежилое|помещение|пом)(?=\S)/, "п");
   const nameKey = (n) => String(n || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
-  const people = (o) => (o.kind === "org" ? [nameKey(o.name)] : String(o.name || "").split(",").map(nameKey).filter(Boolean));
+  /** Предприниматель владеет помещением как человек: «ИП Иванов И. И.» -> «Иванов И. И.» */
+  const bare = (n) => String(n || "").trim().replace(/^(ип|индивидуальный\s+предприниматель)\s+/i, "");
+  const people = (o) => (o.kind === "org" ? [nameKey(o.name)] : String(o.name || "").split(",").map((x) => nameKey(bare(x))).filter(Boolean));
   const list = (s) => String(s || "").split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
   const countPeople = (owners) => new Set(owners.flatMap(people)).size;
   const votesOf = (o) => { const a = num(o.area), s = share(o.share); return a && s ? mul(a, s) : null; };
@@ -309,7 +313,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     const a = /^(\d{1,2})[./](\d{1,2})[./](\d{4}|\d\d)$/.exec(s), iso = a ? `${a[3].length === 2 ? "20" + a[3] : a[3]}-${a[2].padStart(2, "0")}-${a[1].padStart(2, "0")}` : s;
     return toDay(iso) === null ? null : iso;
   }
-  /** Строки из Excel: помещение, собственник, площадь, доля, номер регистрации, дата регистрации. */
+  /** Строки из Excel: помещение, собственник, площадь, доля, номер регистрации, дата регистрации, ОГРН организации. */
   function parseOwners(text) {
     const rows = [], bad = [], dates = [];
     String(text || "").split(/\r?\n/).forEach((line, i) => {
@@ -319,7 +323,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
       if (c.length < 3 || !c[0] || !c[1] || !num(c[2]) || !share(c[3])) { bad.push(i + 1); return; }
       const day = anyDate(c[5]);
       if (day === null) dates.push(c[0]);
-      rows.push({ room: c[0], name: c[1], area: c[2], share: c[3] || "1", reg: c[4] || "", regDate: day || "", kind: ORG.test(c[1]) ? "org" : "person" });
+      rows.push({ room: c[0], name: c[1], area: c[2], share: c[3] || "1", reg: c[4] || "", regDate: day || "", kind: ORG.test(c[1]) ? "org" : "person", ogrn: /^\d{13}$/.test(c[6] || "") ? c[6] : "" });
     });
     return { rows, bad, dates };
   }
@@ -327,10 +331,11 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   // ---------- вопросы повестки ----------
   const BLANK = "____________________";
   function fill(tpl, item, st) {
-    return tpl.replace(/\{(\w+)\}/g, (_, k) => {
+    const text = tpl.replace(/\{(\w+)\}/g, (_, k) => {
       const own = (O.findQ(item.qid).fields || []).some((x) => x.id === k); // своё пустое поле не подменять общими данными
       return String((own ? (item.p || {})[k] : { ...st.people, ...st.m }[k]) ?? "").trim() || BLANK;
     });
+    return text.replace(/([^.])\.\.(?!\.)/g, "$1."); // «руб.» перед точкой предложения
   }
   function agenda(st) {
     return st.agenda.map((item, i) => {
@@ -506,7 +511,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     return out.map((x, i) => ({ ...x, i })).sort((a, b) => (a.date === b.date ? a.i - b.i : a.date < b.date ? -1 : 1));
   }
 
-  Object.assign(O, { num, share, fmt, pct, add, sub, mul, cmp, toDay, addDays, addMonths, ruDate, roomKey, nameKey, people, countPeople, list, votesOf, missing,
+  Object.assign(O, { bare, num, share, fmt, pct, add, sub, mul, cmp, toDay, addDays, addMonths, ruDate, roomKey, nameKey, people, countPeople, list, votesOf, missing,
     parseOwners, agenda, tally, check, calendar, endOf, BLANK });
 })(globalThis);
 
@@ -515,9 +520,11 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
 (function (root) {
   "use strict";
   const O = root.OSS;
-  const p = (t) => ({ k: "p", t }), h = (t) => ({ k: "h", t }), title = (t) => ({ k: "title", t });
+  const p = (t, keep) => ({ k: "p", t, keep }), h = (t) => ({ k: "h", t }), title = (t) => ({ k: "title", t });
   const right = (t) => ({ k: "right", t }), small = (t) => ({ k: "small", t }), pb = { k: "pb" };
-  const table = (w, head, rows) => ({ k: "table", w, head, rows });
+  /** o.keep - не разрывать между страницами, o.tall - место для подписи. */
+  const table = (w, head, rows, o) => ({ k: "table", w, head, rows, ...o });
+  const quoted = (t) => `«${t}»`.replace("»»", "»");
   const L = O.BLANK, S = "__________";
   const or = (v, blank) => String(v || "").trim() || blank || L;
   const date = (iso) => O.ruDate(iso) || "«___» ____________ 20___ г.";
@@ -527,11 +534,11 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   const voteText = (o) => O.fmt(O.votesOf(o));
   const kindName = (m) => (m.kind === "year" ? "годовое" : "внеочередное");
   const initials = (full) => {
-    const [a, ...r] = String(full || "").trim().split(/\s+/);
+    const [a, ...r] = O.bare(full).split(/\s+/);
     return a ? `${a} ${r.map((x) => x[0] + ".").join("")}`.trim() : L;
   };
   /** П. 16 Требований: имя и первая буква фамилии. */
-  const masked = (o) => (o.kind === "org" ? o.name : O.list(o.name).map((x) => { const w = x.split(/\s+/); return w[1] ? `${w[1]} ${w[0][0]}.` : w[0]; }).join(", "));
+  const masked = (o) => (o.kind === "org" ? o.name : O.list(o.name).map((x) => { const w = O.bare(x).split(/\s+/); return w[1] ? `${w[1]} ${w[0][0]}.` : w[0]; }).join(", "));
   const regText = (o) => (o.reg ? `№ ${o.reg}${o.regDate ? ` от ${O.ruDate(o.regDate)}` : ""}` : "");
   const when = (m) => {
     if (m.form === "live") return `${date(m.startDate)} с ${or(m.startTime, S)} до ${or(m.endTime, S)}`;
@@ -542,7 +549,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     if (i.kind === "org") out.push(`${or(i.name)}, ОГРН ${or(i.ogrn, S)}, адрес: ${or(i.addr)}`, `Телефон: ${or(i.phone, S)}, эл. почта: ${or(i.mail, S)}`);
     else out.push(`${or(i.name)}${i.room ? `, собственник помещения № ${i.room}` : ""}`, ...(i.phone || full ? [`Телефон: ${or(i.phone, S)}`] : []));
     if (full && i.kind === "org") out.push(`Почтовый адрес: ${or(i.post)}`, `Официальный сайт (при наличии): ${or(i.site, S)}`, `Должность и реквизиты документа о назначении (избрании) на должность: ${or(i.boss)}`);
-    if (full && i.kind !== "org") out.push(`Документ, удостоверяющий личность: ${L}${L} ${HAND}`, `Адрес регистрации: ${L}${L} ${HAND}`, `Эл. почта (при наличии): ${S}`);
+    if (full && i.kind !== "org") out.push(`Документ, удостоверяющий личность: ${L}${S} ${HAND}`, `Адрес регистрации: ${L}${L} ${HAND}`, `Эл. почта (при наличии): ${S}`);
     return out;
   }
 
@@ -565,19 +572,19 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   }
 
   function ballot(st, o) {
-    const m = st.m, org = o && o.kind === "org", b = [];
+    const m = st.m, org = o && o.kind === "org", b = [], who = o && !org ? O.list(o.name) : [""];
     b.push(title("РЕШЕНИЕ (БЮЛЛЕТЕНЬ)\nсобственника помещения по вопросам повестки дня общего собрания"));
     b.push(p(`Дом: ${or(st.house.address)}. Собрание ${kindName(m)}, форма: ${O.FORMS[m.form]}. Голосование: ${when(m)}.`));
     if (m.form !== "live") b.push(p(`Сдать до ${or(m.endTime, S)} ${date(m.endDate)} по адресу: ${or(m.collect)}`));
     const rows = [[org ? "Организация" : "Собственник", or(o && o.name)]];
-    rows.push(org ? ["ОГРН", or(o.ogrn, HAND)] : ["СНИЛС", HAND]);
+    rows.push(org ? ["ОГРН", or(o.ogrn, HAND)] : ["СНИЛС", who.length > 1 ? who.map((x) => `${initials(x)}: ${HAND}`).join("\n") : HAND]);
     rows.push(["Помещение №", or(o && o.room, HAND)], ["Общая площадь помещения", o ? `${O.fmt(O.num(o.area))} м²` : HAND], ["Доля в праве собственности", o ? or(o.share, "1") : HAND],
       ["Число голосов (1 м² = 1 голос)", o ? voteText(o) : HAND], ["Номер и дата регистрации права собственности", (o && regText(o)) || HAND],
       ["Представитель и реквизиты доверенности", "(если голосует представитель)"]);
     b.push(table([42, 58], null, rows));
     b.push(small("По каждому вопросу поставьте знак только в одной клетке. Если отмечено несколько вариантов или ни одного, голос по этому вопросу не считается (ч. 6 ст. 48 ЖК РФ)."));
     b.push(table([6, 50, 11, 14, 19], ["№", "Вопрос и предложенное решение", "За", "Против", "Воздержался"], O.agenda(st).map((q) => [String(q.no), `${q.q}\nПредложено: ${q.a}`, "", "", ""])));
-    b.push(p(`Дата заполнения: ${date("")}`), p(`Подпись собственника (представителя): ${S}${S} / ${L} /`));
+    b.push(p(`Дата заполнения: ${date("")}`), ...who.map((x) => p(`Подпись, помещение № ${or(o && o.room, S)}: ${S}${S} / ${x ? initials(x) : L} /`)));
     return b;
   }
   const ballots = (st) => st.owners.flatMap((o, i) => (i ? [pb, ...ballot(st, o)] : ballot(st, o)));
@@ -595,13 +602,13 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
 
   const posting = (st) => [APPENDIX(st, "told"), title("АКТ\nо размещении сообщения о проведении общего собрания"), p(`Адрес дома: ${or(st.house.address)}`),
     p(`Мы, нижеподписавшиеся, подтверждаем: ${date(st.m.noticeDate)} сообщение о проведении общего собрания собственников (${when(st.m)}) размещено в общедоступных местах (ч. 4 ст. 45 ЖК РФ):`),
-    table([10, 60, 30], ["№", "Место (доска объявлений: подъезд или двор)", "Время размещения"], ["1", "2", "3", "4"].map((n) => [n, "", ""])),
+    table([10, 60, 30], ["№", "Место (доска объявлений: подъезд или двор)", "Время размещения"], ["1", "2", "3", "4", "5", "6", "7", "8"].map((n) => [n, "", ""])),
     p("Доски объявлений должны быть во всех подъездах либо на участке дома. К акту приложите фотографии."),
     ...[1, 2, 3].map(() => p(`${L}${L}, помещение № _____, подпись ${S}`))];
 
   const attendance = (st) => [APPENDIX(st, "attendance"), title("СПИСОК\nприсутствующих и приглашённых лиц"), p(`Адрес дома: ${or(st.house.address)}. Очное обсуждение: ${date(st.m.startDate)} в ${or(st.m.startTime, S)}, ${or(st.m.place)}.`),
     h("Присутствующие лица"), table([6, 12, 34, 28, 20], ["№", "Помещ.", "Собственник (ФИО, для организации название и ОГРН)", "Представитель и реквизиты доверенности", "Подпись"], st.owners.map((o, i) => [String(i + 1), o.room, o.name + (o.kind === "org" ? `, ОГРН ${or(o.ogrn, S)}` : ""), "", ""])),
-    h("Приглашённые лица"), table([6, 34, 24, 20, 16], ["№", "ФИО, организация и ОГРН", "Документ о полномочиях", "Цель участия", "Подпись"], ["1", "2", "3"].map((n) => [n, "", "", "", ""]))];
+    small("Присутствовал тот, кто расписался."), h("Приглашённые лица"), table([6, 34, 24, 20, 16], ["№", "ФИО, организация и ОГРН", "Документ о полномочиях", "Цель участия", "Подпись"], ["1", "2", "3"].map((n) => [n, "", "", "", ""]))];
 
   // ---------- после голосования ----------
   function personLine(st, name) {
@@ -635,18 +642,19 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     b.push(h("Основная часть"));
     qs.forEach((q, i) => {
       const r = done ? t.items[i] : null;
-      b.push(h(`ВОПРОС, ПОСТАВЛЕННЫЙ НА ГОЛОСОВАНИЕ № ${q.no}`), p(q.q), p(`ПРЕДЛОЖЕНО: ${q.a}`), p(`РЕШИЛИ (ПОСТАНОВИЛИ) по вопросу № ${q.no} «${q.q}»:`));
+      b.push(h(`ВОПРОС, ПОСТАВЛЕННЫЙ НА ГОЛОСОВАНИЕ № ${q.no}`), p(q.q), p(`ПРЕДЛОЖЕНО: ${q.a}`), p(`РЕШИЛИ (ПОСТАНОВИЛИ) по вопросу № ${q.no} ${quoted(q.q)}:`, 1));
       const inPart = q.rule === "part";
       b.push(table([34, 28, 38], ["Вариант", "Количество голосов", inPart ? "Доля от голосов участников" : "Доля от всех голосов дома"], [
         ...VOTES.map(([k, n]) => [n, r ? O.fmt(r.v[k]) : "", r ? O.pct(r.v[k], r.base) : ""]),
-        ...(r && r.v.bad.n ? [["голоса не подсчитаны (ч. 6 ст. 48 ЖК РФ)", O.fmt(r.v.bad), O.pct(r.v.bad, r.base)]] : [])]));
+        ...(r && r.v.bad.n ? [["голоса не подсчитаны (ч. 6 ст. 48 ЖК РФ)", O.fmt(r.v.bad), O.pct(r.v.bad, r.base)]] : [])], { keep: 1 }));
       if (q.rule) b.push(p(`Для принятия решения нужно: ${O.THRESHOLDS[q.rule].full}.`));
       b.push(p(!r ? `Решение: ${L}` : r.accepted ? `Решение принято: ${q.a}` : t.quorum ? "Решение не принято: необходимого большинства голосов нет." : "Решение не принято: нет кворума."));
     });
     b.push(p(`Место (адрес) хранения копий протоколов и решений собственников: ${or(m.storage)}`));
     b.push(h("Приложения"), ...appendices(st).map((x, i) => p(`${i + 1}. ${x.t}`)));
-    b.push(h("Подписи"), ...signers(st, done ? t : null).map(([role, name]) => p(`${role}: ${S}${S} / ${name ? initials(name) : L} / дата ${S}`)));
-    b.push(small("Страницы протокола и каждого приложения пронумеруйте и сшейте. Последнюю страницу подписывает председательствующий (п. 19 Требований, приказ Минстроя России № 266/пр)."));
+    b.push(small("Страницы протокола и каждого приложения пронумеруйте и сшейте. Последнюю страницу подписывает председательствующий, поэтому его строка идёт последней (п. 19 Требований, приказ Минстроя России № 266/пр)."));
+    const [head, ...others] = signers(st, done ? t : null);
+    b.push(h("Подписи"), table([38, 24, 22, 16], ["Кто подписывает", "Подпись", "Фамилия, инициалы", "Дата"], [...others, head].map(([role, name]) => [role, "", name ? initials(name) : "", ""]), { keep: 1, tall: 1 }));
     return b;
   }
 
@@ -674,7 +682,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
 
   const participants = (st, t) => [APPENDIX(st, "participants"), title("СВЕДЕНИЯ\nо лицах, принявших участие в общем собрании"), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}.`),
     table([10, 20, 45, 25], ["№", "Помещение", "Участник", "Голосов"], t.came.map((o, i) => [String(i + 1), o.room, masked(o), voteText(o)])),
-    p(`Всего голосов: ${O.fmt(t.part)}`), small("По п. 16 Требований № 266/пр для граждан указаны только имя и первая буква фамилии.")];
+    p(`Всего голосов: ${O.fmt(t.part)}`), small("По п. 16 Требований № 266/пр для граждан указаны только имя и первая буква фамилии. Голоса показаны до сотых, а складываются точно, поэтому сумма строк может отличаться на несколько сотых.")];
 
   function results(st, t) {
     return [title("ИТОГИ\nобщего собрания собственников помещений в многоквартирном доме"), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}, форма: ${O.FORMS[st.m.form]}.`),
@@ -685,13 +693,13 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
 
   /** П. 19 Требований: номер приложения - на первом листе. Для бумаг без своей формы это титульный лист. */
   const covers = (st) => appendices(st).filter((x) => ["ballots", "powers", "papers"].includes(x.id) || (x.id === "told" && st.m.noticeWay === "mail"))
-    .flatMap((x, i) => [...(i ? [pb] : []), APPENDIX(st, x.id), title(x.t), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}.`), p(`Количество документов: ${S}, листов: ${S}.`), small("Титульный лист. Подшейте за ним документы, если их нет - не печатайте.")]);
+    .flatMap((x, i) => [...(i ? [pb] : []), APPENDIX(st, x.id), title(x.t), p(`Адрес дома: ${or(st.house.address)}. Голосование: ${when(st.m)}.`), p(`Количество документов: ${S}, листов: ${S}.`), small(`${x.id === "ballots" ? "Листы бюллетеней пронумеруйте подряд от руки. " : ""}Титульный лист. Подшейте за ним документы, если их нет - не печатайте.`)]);
 
   function handover(st) {
     const direct = st.m.manage === "direct";
     return [title("АКТ\nприёма-передачи подлинников решений и протокола общего собрания собственников"), p(`Адрес дома: ${or(st.house.address)}`), p(`Дата передачи: ${date("")}`),
       p("Передал инициатор общего собрания:"), ...initiator(st, true).map(p),
-      p(`Принял: ${direct ? "орган государственного жилищного надзора" : or(st.m.org)}`), p(`Фамилия, имя, отчество и должность принявшего: ${L}${L}`),
+      p(`Принял: ${direct ? "орган государственного жилищного надзора" : or(st.m.org)}`), p(`Фамилия, имя, отчество и должность принявшего:\n${L}${L}${L}`),
       p(`Реквизиты протокола: № ${or(st.m.gisId)} от ${date(st.m.countDate)}`),
       table([8, 67, 25], ["№", "Документ", "Количество листов"], [["1", "Протокол общего собрания (подлинник)", ""], ...appendices(st).map((x, i) => [String(i + 2), x.t, ""])]),
       p(`Передал: ${S}${S} / ${st.init.kind === "org" ? L : initials(st.init.name)} / дата ${S}`), p(`Принял: ${S}${S} / ${L} / дата ${S}`)];
@@ -707,7 +715,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     const rows = O.check(st).every((x) => !(x.lvl === "stop" && x.step === 2)) && O.num(st.house.area);
     const set = [{ id: "notice", stage: "before", name: "Сообщение о собрании", blocks: notice(st) }];
     if (rows && st.owners.length) {
-      set.push({ id: "ballots", stage: "before", name: "Бюллетени", blocks: ballots(st) }, { id: "owners", stage: "before", name: "Реестр собственников", blocks: ownersList(st) });
+      set.push({ id: "ballots", stage: "before", name: "Бюллетени", blocks: ballots(st), plain: 1 }, { id: "owners", stage: "before", name: "Реестр собственников", blocks: ownersList(st) });
       if (st.m.noticeWay === "sign") set.push({ id: "delivery", stage: "before", name: "Реестр вручения", blocks: delivery(st) });
       if (st.m.form !== "remote") set.push({ id: "attendance", stage: "before", name: "Список присутствующих", blocks: attendance(st) });
     } else set.push({ id: "ballots", stage: "before", name: "Бюллетень", blocks: ballot(st, null) });
@@ -738,7 +746,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
       if (b.k !== "table") return `<p class="d-${b.k}">${br(b.t)}</p>`;
       const cols = b.w.map((w) => `<col style="width:${w}%">`).join("");
       const head = b.head ? `<thead><tr>${b.head.map((x) => `<th>${br(x)}</th>`).join("")}</tr></thead>` : "";
-      return `<table><colgroup>${cols}</colgroup>${head}<tbody>${b.rows.map((r) => `<tr>${r.map((x) => `<td>${br(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      return `<table${b.keep ? ' class="keep"' : ""}${b.tall ? ' data-tall' : ""}><colgroup>${cols}</colgroup>${head}<tbody>${b.rows.map((r) => `<tr>${r.map((x) => `<td>${br(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }).join("");
   }
 
@@ -748,21 +756,22 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     p: { jc: "both", after: 80 }, h: { jc: "left", after: 80, before: 160, b: 1, keep: 1 }, title: { jc: "center", after: 200, b: 1, keep: 1 },
     right: { jc: "right", after: 120, sz: 20 }, small: { jc: "both", after: 80, before: 80, sz: 18 }, cell: { jc: "left", after: 0, sz: 20 }, th: { jc: "center", after: 0, sz: 20, b: 1 },
   };
-  function para(text, kind) {
+  function para(text, kind, keep) {
     const s = STYLE[kind], rpr = (s.b ? "<w:b/>" : "") + (s.sz ? `<w:sz w:val="${s.sz}"/><w:szCs w:val="${s.sz}"/>` : "");
     const runs = String(text ?? "").split("\n").map((x, i) => `<w:r>${rpr ? `<w:rPr>${rpr}</w:rPr>` : ""}${i ? "<w:br/>" : ""}<w:t xml:space="preserve">${esc(x)}</w:t></w:r>`).join("");
-    return `<w:p><w:pPr>${s.keep ? "<w:keepNext/>" : ""}<w:spacing w:before="${s.before || 0}" w:after="${s.after}"/><w:jc w:val="${s.jc === "both" && /__/.test(text) ? "left" : s.jc}"/></w:pPr>${runs}</w:p>`;
+    return `<w:p><w:pPr>${s.keep || keep ? "<w:keepNext/>" : ""}<w:spacing w:before="${s.before || 0}" w:after="${s.after}"/><w:jc w:val="${s.jc === "both" && /__/.test(text) ? "left" : s.jc}"/></w:pPr>${runs}</w:p>`;
   }
   function wtable(b) {
     const w = b.w.map((x) => Math.round((W * x) / 100));
-    const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${head ? "<w:tblHeader/>" : ""}</w:trPr>${cells.map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${para(c, head ? "th" : "cell")}</w:tc>`).join("")}</w:tr>`;
+    const row = (cells, head) => `<w:tr><w:trPr><w:cantSplit/>${b.tall && !head ? '<w:trHeight w:val="480" w:hRule="atLeast"/>' : ""}${head ? "<w:tblHeader/>" : ""}</w:trPr>${cells.map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${para(c, head ? "th" : "cell", head || b.keep)}</w:tc>`).join("")}</w:tr>`;
     const side = ["top", "left", "bottom", "right", "insideH", "insideV"].map((x) => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join("");
     return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${side}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map((x) => `<w:gridCol w:w="${x}"/>`).join("")}</w:tblGrid>${b.head ? row(b.head, true) : ""}${b.rows.map((r) => row(r)).join("")}</w:tbl>${para("", "cell")}`;
   }
   const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
   const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
-  function toDocx(blocks) {
-    const body = blocks.map((b) => (b.k === "pb" ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.k === "table" ? wtable(b) : para(b.t, b.k))).join("");
+  /** plain - без номеров страниц: бюллетени раздают по одному, общая нумерация там лишняя. */
+  function toDocx(blocks, plain) {
+    const body = blocks.map((b) => (b.k === "pb" ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.k === "table" ? wtable(b) : para(b.t, b.k, b.keep))).join("");
     const office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", pkg = "http://schemas.openxmlformats.org/package/2006", mime = "application/vnd.openxmlformats-officedocument.wordprocessingml";
     return zip([
       ["[Content_Types].xml", `${X}<Types xmlns="${pkg}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${mime}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${mime}.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="${mime}.footer+xml"/></Types>`],
@@ -770,7 +779,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
       ["word/_rels/document.xml.rels", `${X}<Relationships xmlns="${pkg}/relationships"><Relationship Id="rId1" Type="${office}/styles" Target="styles.xml"/><Relationship Id="rId2" Type="${office}/footer" Target="footer1.xml"/></Relationships>`],
       ["word/styles.xml", `${X}<w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="ru-RU"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
       ["word/footer1.xml", `${X}<w:ftr ${NS}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`],
-      ["word/document.xml", `${X}<w:document ${NS}><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+      ["word/document.xml", `${X}<w:document ${NS}><w:body>${body}<w:sectPr>${plain ? "" : '<w:footerReference w:type="default" r:id="rId2"/>'}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`],
     ]);
   }
 
@@ -866,7 +875,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     const rows = st.owners.map((o, i) => `<div class="own" data-room="${e(o.room)}">${fld(`owners.${i}.room`, "Помещ.")}${fld(`owners.${i}.name`, "Собственник", { cls: "w2" })}${fld(`owners.${i}.area`, "Площадь", { dec: 1 })}${fld(`owners.${i}.share`, "Доля")}
       ${fld(`owners.${i}.reg`, "№ регистрации")}${fld(`owners.${i}.regDate`, "Дата регистр.", { type: "date" })}${fld(`owners.${i}.kind`, "Кто", { re: 1, opts: [["person", "Человек"], ["org", "Организация"]] })}<button class="btn del" data-del="${i}" aria-label="Убрать строку ${i + 1}" title="Убрать строку">×</button>${o.kind === "org" ? fld(`owners.${i}.ogrn`, "ОГРН организации", { cls: "ogrn" }) : ""}</div>`).join("");
     return card("Список собственников", "Инициатор вправе получить реестр собственников у управляющей организации или ТСЖ: они обязаны выдать его за 5 дней после письменного обращения (ч. 3.1 ст. 45 ЖК РФ).",
-      `<label class="fld"><span>Вставьте строки из Excel: помещение, собственник, площадь, доля, номер регистрации, дата регистрации</span><textarea id="paste" placeholder="12&#9;Иванов Иван Иванович&#9;54,3&#9;1/2&#9;76:23:000000:1-76/001&#9;15.03.2019"></textarea></label>
+      `<label class="fld"><span>Вставьте строки из Excel: помещение, собственник, площадь, доля, номер регистрации, дата регистрации, ОГРН организации</span><textarea id="paste" placeholder="12&#9;Иванов Иван Иванович&#9;54,3&#9;1/2&#9;76:23:000000:1-76/001&#9;15.03.2019"></textarea></label>
       <div class="row" style="margin:12px 0"><button class="btn pri" data-do="paste">Добавить строки</button><button class="btn" data-do="addOwner">Добавить одного</button>${st.owners.length ? '<button class="btn line" data-do="clearOwners">Очистить список</button>' : ""}</div>
       <div id="pasteMsg" aria-live="polite"></div>
       <p class="note">Площадь пишите полную, даже если доля 1/2. Каждый совладелец - отдельная строка. Супругов с общей совместной собственностью без долей впишите одной строкой через запятую, доля 1.</p>`)
@@ -976,7 +985,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   }
   const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
   const kit = () => O.build(st, O.tally(st));
-  function zipStage(stage) { save(stage === "before" ? "Комплект до собрания.zip" : "Комплект после собрания.zip", O.zip(kit().filter((d) => d.stage === stage).map((d, i) => [`${String(i + 1).padStart(2, "0")} ${d.name}.docx`, O.toDocx(d.blocks)])), "application/zip"); }
+  function zipStage(stage) { save(stage === "before" ? "Комплект до собрания.zip" : "Комплект после собрания.zip", O.zip(kit().filter((d) => d.stage === stage).map((d, i) => [`${String(i + 1).padStart(2, "0")} ${d.name}.docx`, O.toDocx(d.blocks, d.plain)])), "application/zip"); }
   function printStage(stage) { $("#print").innerHTML = kit().filter((d) => d.stage === stage).map((d) => O.toHtml(d.blocks)).join('<div class="pb"></div>'); print(); }
 
   /** Черновик - чужой файл, пока не доказано обратное: берём только известные поля и только строки. */
@@ -1047,7 +1056,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
       if (!confirm("Убрать вопрос вместе с внесёнными голосами?")) return;
       st.agenda = st.agenda.filter((x) => x.uid !== d.off); dirty = true; keepScroll(render); }
     else if (d.doc) { docId = d.doc; keepScroll(render); }
-    else if (d.one) { const x = kit().find((y) => y.id === d.one); save(`${x.name}.docx`, O.toDocx(x.blocks), DOCX); }
+    else if (d.one) { const x = kit().find((y) => y.id === d.one); save(`${x.name}.docx`, O.toDocx(x.blocks, x.plain), DOCX); }
     else if (d.zip) zipStage(d.zip);
     else if (d.print) printStage(d.print);
     else if (d.all) { const x = st.ballots[d.all]; x.v = Object.fromEntries(st.agenda.map((q) => [q.uid, "yes"])); dirty = true; ballotRefresh(d.all, true); }
@@ -1082,7 +1091,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
   addEventListener("beforeunload", (ev) => { if (dirty) ev.preventDefault(); });
 
   $("#foot").innerHTML = `<p>Данные жильцов не покидают это устройство: страница не выходит в интернет и ничего не запоминает после закрытия. Чтобы продолжить позже, сохраните черновик в файл.</p>
-    <p>Нормы сверены ${O.CHECKED}: ${O.SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${e(t)}</a>`).join("; ")}. Программа помогает оформить документы и не заменяет юриста в споре.</p>`;
+    <p>Нормы сверены ${O.CHECKED}: ${O.SOURCES.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${e(t)}</a>`).join("; ")}. Программа помогает оформить документы и не заменяет юриста в споре. Версия ${O.VERSION}.</p>`;
   render();
 })();
 </script>
